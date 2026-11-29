@@ -1,0 +1,240 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #080808;
+    --color-surface: #111111;
+    --color-card: #171717;
+    --color-border: #292929;
+    --color-accent: #F5C518;
+    --color-accent-secondary: #D4A900;
+    --color-heading: #FFFFFF;
+    --color-muted: #A1A1AA;
+  }
+
+  [data-theme='gotham-night'] {
+    --color-bg: #080808;
+    --color-surface: #111111;
+    --color-card: #171717;
+    --color-border: #292929;
+    --color-accent: #F5C518;
+    --color-accent-secondary: #D4A900;
+    --color-heading: #FFFFFF;
+    --color-muted: #A1A1AA;
+  }
+
+  /* Iron Man Mark 85 Refined System */
+  [data-theme='iron-man'] {
+    --color-bg: #08090D;
+    --color-surface: #1A080B;
+    --color-card: #120608;
+    --color-border: #B5121B;
+    --color-accent: #E62429;
+    --color-accent-secondary: #D6A84F;
+    --color-gold: #FFD700;
+    --color-heading: #FFFFFF;
+    --color-muted: #B8B8C2;
+    --color-cyan: #00D9FF;
+  }
+
+  [data-theme='batcomputer'] {
+    --color-bg: #020703;
+    --color-surface: #051408;
+    --color-card: #081C0C;
+    --color-border: #0D3316;
+    --color-accent: #00FF66;
+    --color-accent-secondary: #05A344;
+    --color-heading: #E6FFE6;
+    --color-muted: #4ADE80;
+  }
+
+  [data-theme='gotham-day'] {
+    --color-bg: #F8FAFC;
+    --color-surface: #FFFFFF;
+    --color-card: #F1F5F9;
+    --color-border: #E2E8F0;
+    --color-accent: #D4A900;
+    --color-accent-secondary: #B45309;
+    --color-heading: #0F172A;
+    --color-muted: #64748B;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  /* Native Custom Pointer for Iron Man (Clean 24px Arc Reactor) */
+  html[data-theme='iron-man'],
+  html[data-theme='iron-man'] * {
+    cursor: url('/images/ironman/ironman_cursor_24.png') 12 12, auto !important;
+  }
+  
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-heading);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
+  }
+}
+
+@layer utilities {
+  .bg-gotham-bg {
+    background-color: var(--color-bg);
+  }
+  .bg-gotham-surface {
+    background-color: var(--color-surface);
+  }
+  .bg-gotham-card {
+    background-color: var(--color-card);
+  }
+  .border-gotham-border {
+    border-color: var(--color-border);
+  }
+  .text-theme-heading {
+    color: var(--color-heading);
+  }
+  .text-theme-muted {
+    color: var(--color-muted);
+  }
+  .text-batman-gold {
+    color: var(--color-accent);
+  }
+  .border-batman-gold {
+    border-color: var(--color-accent);
+  }
+  .bg-batman-gold {
+    background-color: var(--color-accent);
+  }
+
+  /* Iron Man Specific Theme Overrides */
+  [data-theme='iron-man'] .bg-gotham-surface {
+    background: linear-gradient(145deg, #1A080B 0%, #0D0507 100%) !important;
+    border-color: rgba(181, 18, 27, 0.45) !important;
+  }
+  
+  [data-theme='iron-man'] .bg-gotham-card {
+    background: linear-gradient(135deg, rgba(26, 8, 11, 0.9) 0%, rgba(8, 9, 13, 0.95) 100%) !important;
+    border-color: rgba(181, 18, 27, 0.35) !important;
+  }
+
+  [data-theme='iron-man'] .border-gotham-border {
+    border-color: rgba(181, 18, 27, 0.35) !important;
+  }
+
+  [data-theme='iron-man'] .text-batman-gold {
+    color: #E62429 !important;
+  }
+
+  [data-theme='iron-man'] .bg-batman-gold {
+    background: linear-gradient(135deg, #E62429 0%, #B5121B 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 20px rgba(230, 36, 41, 0.45) !important;
+  }
+
+  [data-theme='iron-man'] .border-batman-gold {
+    border-color: #E62429 !important;
+  }
+
+  [data-theme='iron-man'] .text-theme-muted {
+    color: #B8B8C2 !important;
+  }
+
+  /* Shadow glows */
+  .shadow-batman {
+    box-shadow: 0 0 25px -5px rgba(245, 197, 24, 0.25);
+  }
+  .shadow-stark-cyan {
+    box-shadow: 0 0 30px -5px rgba(0, 217, 255, 0.35);
+  }
+  .shadow-stark-red {
+    box-shadow: 0 0 30px -5px rgba(230, 36, 41, 0.45);
+  }
+  .shadow-matrix {
+    box-shadow: 0 0 30px -5px rgba(0, 255, 102, 0.35);
+  }
+
+  /* Arc Reactor animations */
+  @keyframes rotate-clockwise {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes rotate-counter {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+
+  @keyframes reactor-pulse {
+    0%, 100% {
+      filter: drop-shadow(0 0 15px #00D9FF) drop-shadow(0 0 35px rgba(0, 217, 255, 0.6));
+      transform: scale(1);
+    }
+    50% {
+      filter: drop-shadow(0 0 25px #00D9FF) drop-shadow(0 0 65px rgba(0, 217, 255, 0.9));
+      transform: scale(1.03);
+    }
+  }
+
+  .animate-spin-slow {
+    animation: rotate-clockwise 18s linear infinite;
+  }
+  .animate-spin-reverse-slow {
+    animation: rotate-counter 14s linear infinite;
+  }
+  .animate-reactor-pulse {
+    animation: reactor-pulse 3s ease-in-out infinite;
+  }
+
+  /* Matrix CRT scanlines */
+  .matrix-crt-overlay {
+    background: linear-gradient(
+      rgba(18, 16, 16, 0) 50%, 
+      rgba(0, 0, 0, 0.25) 50%
+    ), linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.03),
+      rgba(0, 255, 0, 0.01),
+      rgba(0, 0, 255, 0.03)
+    );
+    background-size: 100% 3px, 6px 100%;
+    pointer-events: none;
+  }
+
+  /* Ticker marquee animation */
+  @keyframes ticker-scroll {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-ticker-scroll {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 30s linear infinite;
+  }
+  .animate-ticker-scroll:hover {
+    animation-play-state: paused;
+  }
+}
