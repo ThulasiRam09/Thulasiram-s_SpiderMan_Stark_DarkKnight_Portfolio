@@ -1,71 +1,155 @@
-# Nainaru Thulasiram — Developer Portfolio
-### Dark Knight (Batman) & Stark Industries (Iron Man) Editions
+<div align="center">
 
-A high-performance, interactive, and cinematic developer portfolio for **Nainaru Thulasiram** (Java Backend Developer | Spring Boot | REST APIs | MySQL).
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=220&section=header&text=THULASIRAM&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Java%20Backend%20Developer%20%7C%20Stark%20%26%20Batman%20Themed%20Portfolio&descSize=18&descAlignY=60" alt="header" />
 
----
+<a href="https://git.io/typing-svg">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=800&color=E62429&center=true&vCenter=true&width=700&lines=Building+powerful+software+solutions;One+line+at+a+time.;Java+%E2%80%A2+Spring+Boot+%E2%80%A2+REST+APIs+%E2%80%A2+MySQL" alt="Typing SVG" />
+</a>
 
-## 🚀 Features
+<br/>
 
-- **4 Interactive Themes:**
-  1. 🦇 **Batman Mode (Gotham Night):** Deep black `#080808`, Batman yellow `#F5C518`, Gotham skyline silhouette, falling rain canvas, and 3D zooming Bat-symbol on scroll.
-  2. ⚡ **Iron Man Mode (Stark Industries):** Metallic red `#E62429`, reactor cyan `#00D9FF`, gold `#D6A84F`, and cinematic Stark Industries boot sequence.
-  3. 💻 **Batcomputer Mode (Matrix):** Authentic green Katakana digital rain stream, bright sparks, CRT scanlines, and terminal telemetry.
-  4. ☀️ **Light Mode (Gotham Day):** Crisp white/slate background with gold accents.
+[![Live Demo](https://img.shields.io/badge/🚀_LIVE_DEMO-ramportfolio--679.vercel.app-E62429?style=for-the-badge&logo=vercel&logoColor=white)](https://ramportfolio-679.vercel.app/)
 
-- **🤖 J.A.R.V.I.S. & F.R.I.D.A.Y. Interactive Assistant:**
-  - Floating Arc Reactor HUD launcher in bottom right.
-  - Interactive chat interface with speech recognition (mic) and speech synthesis (voice response).
-  - Portfolio intelligence detailing projects, skills, education, and resume.
-  - Toggle between J.A.R.V.I.S. (formal/analytical) and F.R.I.D.A.Y. (modern/concise).
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-- **⚡ Interactive Arc Reactor:**
-  - Rotating concentric copper induction coils, tech rings, and energy pulse animation on click.
-
-- **📁 Classified Gotham Case Files (Projects):**
-  - **Smart Procurement & Vendor Management System** (Spring Boot, JPA, MySQL)
-  - **Thulasi Savings & Trust Bank Application** (Core Java, JDBC, ACID transactions)
-  - **HandCricket Arena Game** (Real-time full-stack web sports game)
-  - **TalentCheck Dashboard** (Live Agentic AI resume matcher on Render)
-  - **Human Development Index (HDI) Predictor** (Machine Learning regression on Render)
-  - **AI Code Reviewer Bot** (Automated code quality & vulnerability analysis)
-  - Interactive dossier modal with architecture, problem statements, and GitHub links.
-
-- **📜 Verified Credentials & Certificates:**
-  - All 6 verified certificate images visible with inspection modal:
-    1. Infosys Springboard (Smart Procurement)
-    2. APSCHE & SmartBridge (AI & Machine Learning - 120 Hours)
-    3. byteXL & SVCE (Competitive Programming & Algorithms)
-    4. Cisco Networking Academy (CCNA)
-    5. CodSoft (Java Programming)
-    6. Wadhwani Foundation (Ignite India - Ideation & Finance)
-  - Direct link to Google Drive Certificates Folder: `https://drive.google.com/drive/folders/1LTNeaS6zc8IZmTO6Q0lWTnvtMpFo0lzS`
-
-- **📸 Wayne Surveillance Archive (Personal Life Gallery):**
-  - Categorized gallery: *Myself & Life*, *Marina Beach Chennai*, *Tirumala Steps & Nature Trips*, and *With Friends*.
-  - Full-screen high-resolution lightbox modal with zoom and captions.
-
-- **🚨 Secret Easter Eggs:**
-  - Type `BATMAN` on your keyboard for an emergency Wayne Enterprises broadcast.
-  - Type `ULTRON` on your keyboard for an Ultron red security scan alert.
+</div>
 
 ---
 
-## 🛠️ Getting Started
+## ⚡ About This Project
 
-### 1. Install Dependencies
+A **cinematic, dual-theme developer portfolio** that lets visitors switch between two universes:
+
+- 🔴 **Stark Mode**: an Iron Man / J.A.R.V.I.S. inspired HUD with arc-reactor glow, holographic panels and live telemetry.
+- 🟡 **Batman Mode**: a dark, rain-soaked Gotham theme with the *Batcave Arsenal* skill showcase.
+
+It showcases my skills, projects, internship work, life & trips, and ways to contact me, all wrapped in a sci-fi interface.
+
+---
+
+## 📸 Screenshots
+
+### 🔴 Stark Mode: Hero Section
+<div align="center">
+  <img src="./screenshots/hero-stark-mode.png" alt="Stark Mode Hero" width="100%" />
+</div>
+
+<br/>
+
+### 📂 Primary Highlight Dossiers: Projects
+<div align="center">
+  <img src="./screenshots/projects.png" alt="Projects Section" width="100%" />
+</div>
+
+<br/>
+
+### 🟡 Batman Mode: The Batcave Arsenal
+<div align="center">
+  <img src="./screenshots/batman-mode-arsenal.png" alt="Batman Mode Arsenal" width="100%" />
+</div>
+
+---
+
+## ✨ Features
+
+| | Feature | Description |
+|---|---|---|
+| 🎭 | **Dual Themes** | Switch between Stark and Batman modes instantly |
+| 🤖 | **J.A.R.V.I.S. Assistant** | Floating AI assistant widget |
+| 🗂️ | **Case Files** | Project showcase with tech-stack tags and GitHub links |
+| 🛠️ | **Arsenal** | Filterable skills: Programming, Backend, Database, Frontend, Tools |
+| 📜 | **Mission Logs** | Experience and internship timeline |
+| 🌍 | **Life & Trips** | A personal side of the developer |
+| 🔊 | **Sound Toggle** | Ambient audio control |
+| 📄 | **Resume** | One-click resume download |
+| 📱 | **Responsive** | Works on desktop, tablet and mobile |
+
+---
+
+## 🚀 Featured Projects
+
+| Case File | Project | Tech |
+|:---:|---|---|
+| **#001** | 🏢 Smart Procurement & Vendor Management System (Infosys Springboard Internship) | `Spring Boot` `Spring Data JPA` `Hibernate` `MySQL` |
+| **#002** | 🏦 Thulasi Savings & Trust Bank Application | `Core Java` `JDBC` `MySQL` `OOP` |
+| **#003** | 🏏 HandCricket Arena: Full Stack Web Game | `JavaScript` `React` `HTML5` `CSS3` |
+
+---
+
+## 🧰 Tech Stack
+
+<div align="center">
+
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=for-the-badge&logo=hibernate&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+
+</div>
+
+---
+
+## 📁 Project Structure
+
 ```bash
+├── public/             # Static assets
+├── src/                # Components, pages, styles, logic
+├── index.html          # Entry HTML
+├── package.json        # Dependencies & scripts
+├── tailwind.config.js  # Tailwind configuration
+├── postcss.config.js   # PostCSS configuration
+├── tsconfig.json       # TypeScript configuration
+└── vite.config.ts      # Vite configuration
+```
+
+---
+
+## ⚙️ Getting Started
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/your-username/your-repo-name.git
+
+# 2. Move into the project
+cd your-repo-name
+
+# 3. Install dependencies
 npm install
-```
 
-### 2. Run the Development Server
-```bash
+# 4. Start the dev server
 npm run dev
-```
-Open [http://localhost:3000/](http://localhost:3000/) in your browser.
 
-### 3. Build for Production
-```bash
+# 5. Build for production
 npm run build
 ```
-The optimized files will be output to the `dist/` folder, ready for deployment on **Vercel**, **Netlify**, or **Render**.
+
+> 💡 If the project uses environment variables, create a `.env.local` file in the root folder (never commit it).
+
+---
+
+## 📬 Connect With Me
+
+<div align="center">
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/your-username)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/your-linkedin)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:your-email@gmail.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-E62429?style=for-the-badge&logo=vercel&logoColor=white)](https://ramportfolio-679.vercel.app/)
+
+<br/>
+
+**Thulasiram** · Computer Science Engineering Student · Tirupati, Andhra Pradesh, India 🇮🇳
+
+⭐ *If you like this project, consider giving it a star!* ⭐
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=120&section=footer" alt="footer" />
+
+</div>
