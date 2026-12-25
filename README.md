@@ -78,9 +78,9 @@ First-time visitors drop straight into the **Spider-Man (Earth-616)** default ex
 
 <br/><br/>
 
-### 📂 Primary Highlight Dossiers: Enterprise Projects
+### 💻 Matrix Mode: Classified Credentials
 <a href="https://ramportfolio-679.vercel.app/">
-  <img src="./screenshots/projects.png" alt="Primary Highlight Dossiers — Projects" width="95%" />
+  <img src="./screenshots/matrix-credentials.jpg" alt="Matrix Mode — Classified Credentials" width="95%" />
 </a>
 
 <br/><br/>
