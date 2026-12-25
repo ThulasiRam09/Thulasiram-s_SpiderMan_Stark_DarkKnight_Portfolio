@@ -1,16 +1,14 @@
 <div align="center">
 
-<!-- 3D-Style Animated Multiverse Wave Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:071026,35:2563EB,65:E11D48,100:08090D&height=260&section=header&text=NAINARU%20THULASIRAM&fontSize=58&fontColor=F8FAFC&animation=twinkling&fontAlignY=36&desc=Spider-Man%20%C3%97%20Stark%20%C3%97%20Dark%20Knight%20%E2%80%94%20Multiverse%20Developer%20Portfolio&descSize=17&descAlignY=60&stroke=000000&strokeWidth=1.5" alt="Nainaru Thulasiram Multiverse Portfolio Header" width="100%" />
+<!-- 3D-Style Animated Gradient Wave Header -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:071026,25:2563EB,50:E11D48,75:D6A84F,100:08090D&height=270&section=header&text=NAINARU%20THULASIRAM&fontSize=58&fontColor=F8FAFC&animation=twinkling&fontAlignY=35&desc=Spider-Man%20%C3%97%20Stark%20%C3%97%20Dark%20Knight%20%E2%80%94%20Multiverse%20Developer%20Portfolio&descSize=17&descAlignY=58&stroke=000000&strokeWidth=1.5" alt="Nainaru Thulasiram Multiverse Portfolio Header" width="100%" />
 
 <!-- Animated 3D Typing SVG Banner -->
 <a href="https://ramportfolio-679.vercel.app/">
-  <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=21&duration=2600&pause=650&color=E11D48&center=true&vCenter=true&width=800&height=48&lines=Java+Backend+Developer+%7C+Spring+Boot+%E2%80%A2+REST+APIs+%E2%80%A2+MySQL;With+great+code+comes+great+responsibility.;5+Interactive+Themes+%E2%80%A2+3D+Flip+Cards+%E2%80%A2+Scroll-Synced+Animations;300%2B+LeetCode+Problems+Solved+%E2%80%A2+9.2%2F10+CGPA" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=21&duration=2600&pause=650&color=E11D48&center=true&vCenter=true&width=820&height=50&lines=Java+Backend+Developer+%7C+Spring+Boot+%E2%80%A2+REST+APIs+%E2%80%A2+MySQL;With+great+code+comes+great+responsibility.;5+Interactive+Themes+%E2%80%A2+3D+Flip+Cards+%E2%80%A2+Scroll-Synced+Animations;300%2B+LeetCode+Problems+Solved+%E2%80%A2+9.2%2F10+CGPA" alt="Typing SVG" />
 </a>
 
-<br/>
-
-<!-- Animated Neon Divider -->
+<!-- Animated Gradient RGB Line -->
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="Animated RGB Line" />
 
 <br/>
@@ -23,17 +21,19 @@
 
 <br/>
 
-<!-- Tech Stack Badges -->
-![React](https://img.shields.io/badge/React_18-071026?style=for-the-badge&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-E11D48?style=for-the-badge&logo=framer&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+<!-- 3D-Style Glowing Animated Tech Icons (Skill Icons) -->
+<p align="center">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=java,spring,mysql,python,js,ts,react,vite,tailwind,git,github,postman&theme=dark&perline=6" alt="Tech Stack Icons" />
+  </a>
+</p>
 
 </div>
 
 ---
+
+<!-- Animated Section Divider -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=2,12,24&height=4&width=100%" />
 
 ## 🌌 About This Portfolio
 
@@ -57,40 +57,50 @@ First-time visitors drop straight into the **Spider-Man (Earth-616)** default ex
 
 ---
 
-## 📸 Portfolio Showcase
+<!-- Animated Gradient Wave Divider -->
+<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="Animated Gradient Line" />
+
+## 📸 Portfolio Showcase *(Click any preview to explore live)*
+
+<div align="center">
 
 ### 🕷️ Spider-Man Mode (Default): Hero Section
-<div align="center">
-  <img src="./screenshots/spiderman-hero.jpg" alt="Spider-Man Mode Hero Section" width="100%" />
-</div>
+<a href="https://ramportfolio-679.vercel.app/">
+  <img src="./screenshots/spiderman-hero.jpg" alt="Spider-Man Mode Hero Section" width="95%" />
+</a>
 
-<br/>
+<br/><br/>
 
 ### 🕸️ Spider-Man Mode: Multiverse Case Files (HandCricket Arena & Chess Arena)
-<div align="center">
-  <img src="./screenshots/spiderman-case-files.jpg" alt="Spider-Man Mode Case Files — HandCricket Arena & Chess Arena" width="100%" />
-</div>
+<a href="https://ramportfolio-679.vercel.app/">
+  <img src="./screenshots/spiderman-case-files.jpg" alt="Spider-Man Mode Case Files — HandCricket Arena & Chess Arena" width="95%" />
+</a>
 
-<br/>
+<br/><br/>
 
 ### 📂 Primary Highlight Dossiers: Enterprise Projects
-<div align="center">
-  <img src="./screenshots/projects.png" alt="Primary Highlight Dossiers — Projects" width="100%" />
-</div>
+<a href="https://ramportfolio-679.vercel.app/">
+  <img src="./screenshots/projects.png" alt="Primary Highlight Dossiers — Projects" width="95%" />
+</a>
 
-<br/>
+<br/><br/>
 
 ### 🦇 Batman Mode: The Batcave Arsenal
-<div align="center">
-  <img src="./screenshots/batman-mode-arsenal.png" alt="Batman Mode — The Batcave Arsenal" width="100%" />
+<a href="https://ramportfolio-679.vercel.app/">
+  <img src="./screenshots/batman-mode-arsenal.png" alt="Batman Mode — The Batcave Arsenal" width="95%" />
+</a>
+
 </div>
 
 ---
 
+<!-- Animated Gradient Bar -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2563EB,50:E11D48,100:D6A84F&height=4&width=100%" />
+
 ## 🧊 3D Effects & Motion Engineering
 
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3200&pause=800&color=2563EB&center=true&vCenter=true&width=720&height=30&lines=rotateY(180deg)+%7C+perspective(1200px)+%7C+Framer+Motion+useScroll+%2B+useTransform" alt="3D Animation Tech" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3200&pause=800&color=00D9FF&center=true&vCenter=true&width=760&height=30&lines=rotateY(180deg)+%7C+perspective(1200px)+%7C+Framer+Motion+useScroll+%2B+useTransform;Zero-Rerender+CSS+Variable+Spotlights+%7C+Live+Canvas+Rain+Engine" alt="3D Animation Tech" />
 </div>
 
 <table>
@@ -144,6 +154,19 @@ Type any of these codes anywhere outside a form input to trigger a cinematic mod
 
 ---
 
+## 📊 Live GitHub Telemetry
+
+<div align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=ThulasiRam09&show_icons=true&theme=tokyonight&hide_border=true&bg_color=071026&title_color=E11D48&icon_color=2563EB&text_color=F8FAFC" height="165" alt="GitHub Stats" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ThulasiRam09&layout=compact&theme=tokyonight&hide_border=true&bg_color=071026&title_color=E11D48&text_color=F8FAFC" height="165" alt="Top Languages" />
+</div>
+
+<div align="center">
+  <img src="https://streak-stats.demolab.com?user=ThulasiRam09&theme=tokyonight&hide_border=true&background=071026&ring=E11D48&fire=2563EB&currStreakLabel=D6A84F" alt="GitHub Streak" />
+</div>
+
+---
+
 ## 🚀 Featured Case Files (Projects)
 
 | Case File | Project | Stack & Highlights |
@@ -154,24 +177,6 @@ Type any of these codes anywhere outside a form input to trigger a cinematic mod
 | **#008** | ♟️ **Chess Arena — Online Multiplayer Chess Platform** *(Live on Render)* | `Stockfish 16 NNUE AI` `Socket.IO` `JWT` `Glassmorphism UI` |
 | **AI** | 🤖 **TalentCheck Dashboard** | Agentic AI resume matching platform |
 | **ML** | 📊 **Human Development Index (HDI) Predictor** | Machine Learning regression web app |
-
----
-
-## 🧰 Tech Stack
-
-<div align="center">
-
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
-![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=for-the-badge&logo=hibernate&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-
-</div>
 
 ---
 
