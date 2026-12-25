@@ -184,7 +184,6 @@ Type any of these codes anywhere outside a form input to trigger a cinematic mod
 
 ## <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/File%20folder/3D/file_folder_3d.png" width="32" align="absmiddle" alt="" /> Project Structure
 
-```bash
 ├── public/
 │   ├── assets/marvel/       # Spider-Man backgrounds, Three Universes, web-catch assets
 │   ├── images/              # Profile headshot, certificates, gallery, project previews
