@@ -21,7 +21,7 @@
 
 <br/>
 
-<!-- 3D-Style Glowing Animated Tech Icons (Skill Icons) -->
+<!-- 3D-Style Glowing Tech Icons -->
 <p align="center">
   <a href="https://skillicons.dev">
     <img src="https://skillicons.dev/icons?i=java,spring,mysql,python,js,ts,react,vite,tailwind,git,github,postman&theme=dark&perline=6" alt="Tech Stack Icons" />
@@ -32,10 +32,10 @@
 
 ---
 
-<!-- Animated Section Divider -->
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=2,12,24&height=4&width=100%" />
+<!-- Animated Gradient Section Divider -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=2,12,24&height=4&width=100%" alt="Gradient Divider" />
 
-## 🌌 About This Portfolio
+## <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Milky%20way/3D/milky_way_3d.png" width="32" align="absmiddle" alt="" /> About This Portfolio
 
 A **cinematic, 5-theme multiverse developer portfolio** built for **Nainaru Thulasiram** (`Java Backend Developer • Spring Boot • REST APIs • MySQL`).
 
@@ -43,7 +43,7 @@ First-time visitors drop straight into the **Spider-Man (Earth-616)** default ex
 
 ---
 
-## 🎭 5-Theme Multiverse System
+## <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Performing%20arts/3D/performing_arts_3d.png" width="32" align="absmiddle" alt="" /> 5-Theme Multiverse System
 
 | # | Theme | Palette | Signature Atmosphere & Animations |
 |:---:|---|---|---|
@@ -57,10 +57,10 @@ First-time visitors drop straight into the **Spider-Man (Earth-616)** default ex
 
 ---
 
-<!-- Animated Gradient Wave Divider -->
+<!-- Animated Gradient RGB Line -->
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="Animated Gradient Line" />
 
-## 📸 Portfolio Showcase *(Click any preview to explore live)*
+## <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Camera%20with%20flash/3D/camera_with_flash_3d.png" width="32" align="absmiddle" alt="" /> Portfolio Showcase *(Click any preview to explore live)*
 
 <div align="center">
 
@@ -95,9 +95,9 @@ First-time visitors drop straight into the **Spider-Man (Earth-616)** default ex
 ---
 
 <!-- Animated Gradient Bar -->
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2563EB,50:E11D48,100:D6A84F&height=4&width=100%" />
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2563EB,50:E11D48,100:D6A84F&height=4&width=100%" alt="Gradient Bar" />
 
-## 🧊 3D Effects & Motion Engineering
+## <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Ice/3D/ice_3d.png" width="32" align="absmiddle" alt="" /> 3D Effects & Motion Engineering
 
 <div align="center">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3200&pause=800&color=00D9FF&center=true&vCenter=true&width=760&height=30&lines=rotateY(180deg)+%7C+perspective(1200px)+%7C+Framer+Motion+useScroll+%2B+useTransform;Zero-Rerender+CSS+Variable+Spotlights+%7C+Live+Canvas+Rain+Engine" alt="3D Animation Tech" />
@@ -146,7 +146,7 @@ First-time visitors drop straight into the **Spider-Man (Earth-616)** default ex
   </tr>
 </table>
 
-### 🎮 Hidden Keyboard Easter Eggs
+### <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Video%20game/3D/video_game_3d.png" width="26" align="absmiddle" alt="" /> Hidden Keyboard Easter Eggs
 Type any of these codes anywhere outside a form input to trigger a cinematic modal:
 - **`SPIDERMAN`** → Spidey-Sense modal (*"With great power comes great responsibility."*)
 - **`BATMAN`** → Classified Wayne Enterprises alert
@@ -154,12 +154,14 @@ Type any of these codes anywhere outside a form input to trigger a cinematic mod
 
 ---
 
-## 📊 Live GitHub Telemetry
+## <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Bar%20chart/3D/bar_chart_3d.png" width="32" align="absmiddle" alt="" /> Live GitHub Telemetry
 
 <div align="center">
   <img src="https://github-readme-stats.vercel.app/api?username=ThulasiRam09&show_icons=true&theme=tokyonight&hide_border=true&bg_color=071026&title_color=E11D48&icon_color=2563EB&text_color=F8FAFC" height="165" alt="GitHub Stats" />
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ThulasiRam09&layout=compact&theme=tokyonight&hide_border=true&bg_color=071026&title_color=E11D48&text_color=F8FAFC" height="165" alt="Top Languages" />
 </div>
+
+<br/>
 
 <div align="center">
   <img src="https://streak-stats.demolab.com?user=ThulasiRam09&theme=tokyonight&hide_border=true&background=071026&ring=E11D48&fire=2563EB&currStreakLabel=D6A84F" alt="GitHub Streak" />
@@ -167,7 +169,7 @@ Type any of these codes anywhere outside a form input to trigger a cinematic mod
 
 ---
 
-## 🚀 Featured Case Files (Projects)
+## <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Rocket/3D/rocket_3d.png" width="32" align="absmiddle" alt="" /> Featured Case Files (Projects)
 
 | Case File | Project | Stack & Highlights |
 |:---:|---|---|
@@ -180,7 +182,7 @@ Type any of these codes anywhere outside a form input to trigger a cinematic mod
 
 ---
 
-## 📁 Project Structure
+## <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/File%20folder/3D/file_folder_3d.png" width="32" align="absmiddle" alt="" /> Project Structure
 
 ```bash
 ├── public/
@@ -202,12 +204,8 @@ Type any of these codes anywhere outside a form input to trigger a cinematic mod
 ├── tailwind.config.js
 └── vite.config.ts
 
-
-
-<img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Gear/3D/gear_3d.png" width="40" alt="" /> Getting Started
-bash
 # 1. Clone the repository
-git clone https://github.com/ThulasiRam09/Dark_Knight_Iron_Man_Portfolio_ntr.git
+git clone [https://github.com/ThulasiRam09/Dark_Knight_Iron_Man_Portfolio_ntr.git](https://github.com/ThulasiRam09/Dark_Knight_Iron_Man_Portfolio_ntr.git)
 
 # 2. Move into the project folder
 cd Dark_Knight_Iron_Man_Portfolio_ntr
@@ -221,12 +219,32 @@ npm run dev
 # 5. Build for production
 npm run build
 
-assets/divider.svg
+<!-- Animated Gradient RGB Divider -->
+<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="Animated RGB Line" />
 
-<img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Envelope/3D/envelope_3d.png" width="40" alt="" /> Connect With Me
+<br/>
 
-Live Demo GitHub LinkedIn LeetCode Email
+<div align="center">
 
-Nainaru Thulasiram · B.Tech CSE (9.2/10 CGPA) · Tirupati, Andhra Pradesh, India 🇮🇳
+<h2><img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Envelope/3D/envelope_3d.png" width="40" align="absmiddle" alt="" /> Connect With Me</h2>
 
-⭐ If you like this multiverse portfolio, drop a star on the repository! ⭐
+[![Live Demo](https://img.shields.io/badge/Live_Demo-ramportfolio--679.vercel.app-E11D48?style=for-the-badge&logo=vercel&logoColor=white)](https://ramportfolio-679.vercel.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-ThulasiRam09-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ThulasiRam09)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Nainaru_Thulasiram-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nainaru-thulasiram-4a7926293)
+[![LeetCode](https://img.shields.io/badge/LeetCode-ThulasiRam1285-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/ThulasiRam1285/)
+[![Email](https://img.shields.io/badge/Email-nainaruthulasiram%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nainaruthulasiram@gmail.com)
+
+<br/><br/>
+
+**Nainaru Thulasiram · B.Tech CSE (9.2/10 CGPA) · Tirupati, Andhra Pradesh, India 🇮🇳**
+
+<br/>
+
+⭐ *If you like this multiverse portfolio, drop a star on the repository!* ⭐
+
+<br/><br/>
+
+<!-- 3D-Style Animated Gradient Footer Wave -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:08090D,30:D6A84F,60:E11D48,100:071026&height=150&section=footer&text=WITH%20GREAT%20CODE%20COMES%20GREAT%20RESPONSIBILITY&fontSize=18&fontColor=F8FAFC&animation=twinkling&fontAlignY=72" alt="Footer Wave" width="100%" />
+
+</div>
