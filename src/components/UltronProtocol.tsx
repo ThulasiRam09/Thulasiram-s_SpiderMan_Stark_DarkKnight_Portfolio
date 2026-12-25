@@ -1,11 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AlertTriangle, ShieldAlert, X } from 'lucide-react';
 import { soundManager } from '../utils/SoundManager';
+import { useModalBehavior } from '../hooks/useModalBehavior';
 
 export const UltronProtocol: React.FC = () => {
   const [isActive, setIsActive] = useState(false);
   const [keyBuffer, setKeyBuffer] = useState('');
+
+  const handleClose = useCallback(() => setIsActive(false), []);
+  useModalBehavior(isActive, handleClose);
 
   // Listen for typing "ULTRON"
   useEffect(() => {
@@ -31,14 +36,19 @@ export const UltronProtocol: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [keyBuffer]);
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {isActive && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0B0204]/95 backdrop-blur-2xl text-red-500 font-mono select-none overflow-hidden"
+          onClick={handleClose}
+          className="fixed inset-0 z-[10050] flex flex-col items-center justify-center bg-[#0B0204]/95 backdrop-blur-2xl text-red-500 font-mono select-none overflow-hidden overscroll-none"
+          role="dialog"
+          aria-modal="true"
         >
           {/* Scanning red laser line */}
           <div className="absolute inset-0 bg-[linear-gradient(rgba(230,36,41,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(230,36,41,0.1)_1px,transparent_1px)] bg-[size:30px_30px] pointer-events-none" />
@@ -46,8 +56,13 @@ export const UltronProtocol: React.FC = () => {
 
           {/* Close button */}
           <button
-            onClick={() => setIsActive(false)}
-            className="absolute top-6 right-6 p-2 rounded-xl bg-red-950/60 border border-red-500 text-red-400 hover:text-white"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleClose();
+            }}
+            className="fixed top-6 right-6 z-[10055] w-11 h-11 rounded-full bg-red-950/80 border border-red-500 text-red-300 hover:bg-red-600 hover:text-white flex items-center justify-center transition-all hover:scale-110 cursor-pointer"
+            aria-label="Close Ultron alert"
+            title="Close (ESC)"
           >
             <X className="w-5 h-5" />
           </button>
@@ -71,6 +86,7 @@ export const UltronProtocol: React.FC = () => {
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };

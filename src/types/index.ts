@@ -1,4 +1,4 @@
-export type ThemeMode = 'gotham-night' | 'iron-man' | 'gotham-day' | 'batcomputer';
+export type ThemeMode = 'gotham-night' | 'iron-man' | 'spider-verse' | 'gotham-day' | 'batcomputer';
 
 export interface Project {
   id: string;

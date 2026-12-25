@@ -198,12 +198,12 @@ export const Hero: React.FC = () => {
                 { href: profileData.github, icon: <Github className="w-4 h-4" />, label: 'GitHub' },
                 { href: profileData.leetcode, icon: <Code2 className="w-4 h-4" />, label: 'LeetCode' },
                 { href: profileData.linkedin, icon: <Linkedin className="w-4 h-4" />, label: 'LinkedIn' },
-                { href: `mailto:${profileData.email}`, icon: <Mail className="w-4 h-4" />, label: 'Email' },
+                { href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profileData.email)}`, icon: <Mail className="w-4 h-4" />, label: 'Email' },
               ].map(({ href, icon, label }) => (
                 <a
                   key={label}
                   href={href}
-                  target={href.startsWith('mailto') ? undefined : '_blank'}
+                  target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => soundManager.playClick()}
                   aria-label={label}
@@ -231,7 +231,7 @@ export const Hero: React.FC = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="lg:col-span-5 flex justify-center relative"
           >
-            <div className="relative w-full max-w-md">
+            <div className="relative w-full max-w-[380px] sm:max-w-[420px]">
               
               {/* Outer Glow Halo */}
               <div className={`absolute -inset-2 rounded-3xl opacity-30 blur-2xl ${
@@ -239,7 +239,7 @@ export const Hero: React.FC = () => {
               }`} />
 
               {/* Tactical Chassis */}
-              <div className={`relative rounded-3xl p-5 border shadow-2xl backdrop-blur-2xl overflow-hidden ${
+              <div className={`relative rounded-3xl p-3.5 sm:p-4 border shadow-2xl backdrop-blur-2xl overflow-hidden ${
                 isIronMan
                   ? 'bg-[#050B14]/95 border-[#00D9FF]/40 shadow-[0_0_50px_rgba(0,217,255,0.25)]'
                   : isLight
@@ -250,12 +250,12 @@ export const Hero: React.FC = () => {
               }`}>
                 
                 {/* HUD Top Bar */}
-                <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-white/10 font-mono text-[11px]">
+                <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-white/10 font-mono text-[10px]">
                   <div className="flex items-center gap-2">
                     {isIronMan ? (
                       <Zap className="w-4 h-4 text-[#00D9FF]" />
                     ) : (
-                      <BatmanLogo size={18} className={isMatrix ? 'text-[#00FF66]' : 'text-[#F5C518]'} />
+                      <BatmanLogo size={16} className={isMatrix ? 'text-[#00FF66]' : 'text-[#F5C518]'} />
                     )}
                     <span className="font-bold tracking-widest text-slate-300">
                       {isIronMan ? 'STARK_OS // MARK_85' : 'BATCOMPUTER_ID'}
@@ -272,54 +272,53 @@ export const Hero: React.FC = () => {
                   </span>
                 </div>
 
-                {/* Actual User Profile Image */}
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-black border border-white/10 group">
+                {/* Actual User Profile Image — Compact & Unobstructed */}
+                <div className="relative aspect-square rounded-2xl overflow-hidden bg-black border border-white/10 group">
                   <img
                     src="/images/profile.jpg"
                     alt="Nainaru Thulasiram"
-                    className="w-full h-full object-cover object-top filter contrast-[1.05] brightness-95 group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
                   />
 
                   {/* Corner HUD Brackets */}
-                  <div className={`absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 pointer-events-none ${
+                  <div className={`absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 pointer-events-none ${
                     isIronMan ? 'border-[#00D9FF]' : isMatrix ? 'border-[#00FF66]' : 'border-[#F5C518]'
                   }`} />
-                  <div className={`absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 pointer-events-none ${
+                  <div className={`absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 pointer-events-none ${
                     isIronMan ? 'border-[#00D9FF]' : isMatrix ? 'border-[#00FF66]' : 'border-[#F5C518]'
                   }`} />
-                  <div className={`absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 pointer-events-none ${
+                  <div className={`absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 pointer-events-none ${
                     isIronMan ? 'border-[#00D9FF]' : isMatrix ? 'border-[#00FF66]' : 'border-[#F5C518]'
                   }`} />
-                  <div className={`absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 pointer-events-none ${
+                  <div className={`absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 pointer-events-none ${
                     isIronMan ? 'border-[#00D9FF]' : isMatrix ? 'border-[#00FF66]' : 'border-[#F5C518]'
                   }`} />
 
                   {/* Floating Holographic Arc Reactor for Iron Man mode */}
                   {isIronMan && (
-                    <div className="absolute bottom-4 right-4 z-20">
-                      <ArcReactor size={85} />
+                    <div className="absolute bottom-2.5 right-2.5 z-20 opacity-90">
+                      <ArcReactor size={52} />
                     </div>
                   )}
+                </div>
 
-                  {/* Identification Pill */}
-                  <div className="absolute bottom-3 left-3 px-3 py-1.5 rounded-xl bg-black/80 backdrop-blur-md border border-white/10 text-white font-mono text-[10px] space-y-0.5">
-                    <p className="font-bold text-white leading-tight">THULASIRAM</p>
-                    <p className="text-slate-400 text-[9px] leading-tight flex items-center gap-1">
+                {/* Clean Info Strip Below Photo */}
+                <div className="mt-3 flex items-center justify-between gap-2 px-1">
+                  <div className="font-mono text-[10px]">
+                    <p className={`font-bold leading-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                      NAINARU THULASIRAM
+                    </p>
+                    <p className="text-slate-400 text-[9px] flex items-center gap-1 mt-0.5 leading-tight">
                       <MapPin className="w-2.5 h-2.5 text-red-400" />
                       Tirupati, India
                     </p>
                   </div>
-                </div>
-
-                {/* HUD Footer Telemetry */}
-                <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1.5 text-[10px] font-mono text-slate-400">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>VERIFIED PROFILE</span>
+                    <span className={isIronMan ? 'text-[#00D9FF] font-bold' : isMatrix ? 'text-[#00FF66] font-bold' : 'text-[#F5C518] font-bold'}>
+                      CGPA {profileData.cgpa}
+                    </span>
                   </div>
-                  <span className={isIronMan ? 'text-[#00D9FF]' : isMatrix ? 'text-[#00FF66]' : 'text-[#F5C518]'}>
-                    CGPA: {profileData.cgpa}
-                  </span>
                 </div>
 
               </div>

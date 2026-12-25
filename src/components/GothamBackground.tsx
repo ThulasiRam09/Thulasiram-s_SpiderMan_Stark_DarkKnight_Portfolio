@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { BatmanLogo } from './BatmanLogo';
+import { WebCorner } from './SpiderEmblem';
 
 export const GothamBackground: React.FC = () => {
   const { theme } = useTheme();
@@ -101,6 +102,53 @@ export const GothamBackground: React.FC = () => {
       };
 
       drawStarkParticles();
+    } else if (theme === 'spider-verse') {
+      // Spider-Verse × Venom × Stark floating crimson/cyan/gold embers
+      const isMobile = canvas.width < 768;
+      const particleCount = isMobile ? 28 : Math.min(72, Math.floor(canvas.width / 22));
+      const particles = Array.from({ length: particleCount }, () => {
+        const roll = Math.random();
+        const color = roll < 0.45 ? '#E32636' : roll < 0.72 ? '#8B0000' : roll < 0.9 ? '#00D9FF' : '#D6A84F';
+        return {
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 2.2 + 0.8,
+          color,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: -Math.random() * 0.85 - 0.15,
+          opacity: Math.random() * 0.5 + 0.15,
+        };
+      });
+
+      const drawSpiderParticles = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 10;
+          ctx.globalAlpha = p.opacity;
+          ctx.fill();
+
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.y < -10) {
+            p.y = canvas.height + 10;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+        }
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+        animId = requestAnimationFrame(drawSpiderParticles);
+      };
+
+      drawSpiderParticles();
     } else if (theme === 'gotham-night') {
       // Gotham Rain
       const dropCount = Math.min(80, Math.floor(canvas.width / 15));
@@ -237,6 +285,35 @@ export const GothamBackground: React.FC = () => {
           {/* Circular Holographic HUD Dials */}
           <div className="absolute top-28 left-16 w-56 h-56 rounded-full border border-[#E62429]/15 border-dashed animate-spin-slow pointer-events-none" />
           <div className="absolute bottom-32 right-16 w-64 h-64 rounded-full border-2 border-[#00D9FF]/15 animate-spin-reverse-slow pointer-events-none" />
+        </>
+      )}
+
+      {/* Pure Spider-Man Classic Royal Blue × Crimson Red Multiverse Atmosphere */}
+      {theme === 'spider-verse' && (
+        <>
+          <div className="absolute inset-0 bg-[#071026] pointer-events-none" />
+
+          {/* Three Spider-Men wide landing background */}
+          <div className="absolute inset-0 opacity-[0.18] pointer-events-none overflow-hidden">
+            <img
+              src="/assets/marvel/backgrounds/three-spidermen-bg.jpg"
+              alt=""
+              className="w-full h-full object-cover object-center filter contrast-115 brightness-90"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#071026] via-[#071026]/55 to-[#071026]" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#071026]/85 via-transparent to-[#071026]/85" />
+          </div>
+
+          {/* Royal Blue & Crimson Red ambient lighting (distinct from Iron Man) */}
+          <div className="absolute top-1/4 -left-24 w-[560px] h-[560px] rounded-full bg-gradient-radial from-[#2563EB]/25 via-[#1E3A8A]/15 to-transparent blur-[130px] pointer-events-none" />
+          <div className="absolute bottom-1/4 -right-24 w-[520px] h-[520px] rounded-full bg-gradient-radial from-[#E11D48]/22 via-[#1E3A8A]/14 to-transparent blur-[130px] pointer-events-none" />
+
+          {/* Corner Spider Webs */}
+          <WebCorner position="top-left" className="absolute top-0 left-0 w-44 sm:w-64" color="#E2E8F0" opacity={0.22} />
+          <WebCorner position="top-right" className="absolute top-0 right-0 w-44 sm:w-64" color="#3B82F6" opacity={0.22} />
+          <WebCorner position="bottom-left" className="absolute bottom-0 left-0 w-40 sm:w-56" color="#E11D48" opacity={0.22} />
+          <WebCorner position="bottom-right" className="absolute bottom-0 right-0 w-40 sm:w-56" color="#E2E8F0" opacity={0.18} />
         </>
       )}
 

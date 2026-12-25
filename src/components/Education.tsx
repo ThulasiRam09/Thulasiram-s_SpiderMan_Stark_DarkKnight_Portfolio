@@ -1,10 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Calendar, MapPin, Award, CheckCircle2, BookOpen } from 'lucide-react';
+import { GraduationCap, Calendar, MapPin, CheckCircle2, Zap } from 'lucide-react';
 import { educationData } from '../data/portfolioData';
 import { BatmanEmblem } from './BatmanLogo';
+import { useTheme } from '../context/ThemeContext';
 
 export const Education: React.FC = () => {
+  const { theme } = useTheme();
+  const isIronMan = theme === 'iron-man';
+  const isMatrix = theme === 'batcomputer';
+  const isLight = theme === 'gotham-day';
+
   return (
     <section id="education" className="py-24 relative overflow-hidden">
       {/* Background ambient lighting */}
@@ -14,9 +20,13 @@ export const Education: React.FC = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-batman-gold/10 border border-batman-gold/30 text-batman-gold text-xs font-mono font-bold tracking-widest uppercase mb-4 shadow-batman">
-            <GraduationCap className="w-3.5 h-3.5 text-batman-gold" />
-            <span>Academic Intelligence Dossier</span>
+          <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-widest uppercase mb-4 border ${
+            isIronMan
+              ? 'bg-[#E62429]/10 border-[#B5121B]/50 text-[#D6A84F] shadow-[0_0_20px_rgba(230,36,41,0.2)]'
+              : 'bg-batman-gold/10 border-batman-gold/30 text-batman-gold shadow-batman'
+          }`}>
+            <GraduationCap className={`w-3.5 h-3.5 ${isIronMan ? 'text-[#00D9FF]' : 'text-batman-gold'}`} />
+            <span>{isIronMan ? 'Stark Academic Intelligence Dossier' : 'Academic Intelligence Dossier'}</span>
           </div>
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black font-display tracking-wider text-theme-heading uppercase">
             EDUCATION &amp; <span className="text-batman-gold">FOUNDATION</span>
@@ -26,7 +36,11 @@ export const Education: React.FC = () => {
           </p>
           <div className="mt-6 flex items-center justify-center gap-2">
             <span className="h-0.5 w-12 bg-batman-gold/50 rounded-full" />
-            <BatmanEmblem className="w-4 h-4" color="#F5C518" />
+            {isIronMan ? (
+              <Zap className="w-4 h-4 text-[#00D9FF] fill-[#00D9FF]" />
+            ) : (
+              <BatmanEmblem className="w-4 h-4" color={isMatrix ? "#00FF66" : isLight ? "#D4A900" : "#F5C518"} />
+            )}
             <span className="h-0.5 w-12 bg-batman-gold/50 rounded-full" />
           </div>
         </div>

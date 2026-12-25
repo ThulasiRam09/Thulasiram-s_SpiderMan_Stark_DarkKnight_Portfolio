@@ -77,6 +77,22 @@ export const JarvisAssistant: React.FC = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping]);
 
+  // Close assistant with ESC key when open
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (typeof window !== 'undefined' && window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+        }
+        setIsSpeaking(false);
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
+
   // Web Speech API - Voice Synthesis
   const speakText = (text: string) => {
     if (!voiceEnabled || typeof window === 'undefined' || !window.speechSynthesis) return;
@@ -203,11 +219,24 @@ export const JarvisAssistant: React.FC = () => {
       };
     }
 
+    if (q.includes('chess')) {
+      const chessProject = projectsData.find(p => p.id === 'chess-arena');
+      return {
+        reply: assistantMode === 'jarvis'
+          ? "Chess Arena is Thulasiram's real-time online multiplayer chess platform built with React, TypeScript, Tailwind CSS, Express.js, Socket.IO, chess.js, Stockfish 16 NNUE WASM, and PostgreSQL. It supports Stockfish AI matches, private Socket.IO rooms with invite links, custom board/piece themes, JWT & Guest Mode, replays, and daily puzzles."
+          : "Chess Arena is awesome! It's a full-stack glassmorphism chess platform with Stockfish 16 AI, real-time Socket.IO multiplayer rooms, custom board themes, and live gameplay on Render!",
+        actions: [
+          { label: "Visit Live Chess Arena", actionType: "github", url: chessProject?.liveUrl },
+          { label: "View GitHub Repo", actionType: "github", url: chessProject?.githubUrl }
+        ]
+      };
+    }
+
     if (q.includes('project') || q.includes('work') || q.includes('portfolio') || q.includes('case file')) {
       return {
         reply: assistantMode === 'jarvis'
-          ? "Thulasiram has engineered several notable platforms: 1. Smart Procurement & Vendor Management System (Spring Boot & MySQL), 2. Thulasi Savings & Trust Bank Application (Core Java & JDBC), 3. HandCricket Arena Game (Interactive Web App), 4. TalentCheck Dashboard (Agentic AI on Render), 5. HDI Predictor (Machine Learning), and 6. AI Code Reviewer Bot."
-          : "He has built awesome projects! From Spring Boot procurement platforms and Core Java banking systems to the HandCricket game and live AI dashboards on Render!",
+          ? "Thulasiram has engineered several notable platforms: 1. Smart Procurement & Vendor Management System (Spring Boot & MySQL), 2. Thulasi Savings & Trust Bank Application (Core Java & JDBC), 3. HandCricket Arena Game (Live on Vercel), 4. Chess Arena Online Multiplayer Platform (React, TypeScript, Socket.IO, Stockfish 16 — Live on Render), 5. TalentCheck Dashboard (Agentic AI), 6. HDI Predictor (ML), and 7. AI Code Reviewer Bot."
+          : "He has built awesome projects! From Spring Boot procurement platforms and Core Java banking systems to Chess Arena (with Stockfish 16 & Socket.IO), HandCricket Arena, and live AI dashboards!",
         actions: [
           { label: "Explore Case Files", actionType: "project", url: "#projects" },
           { label: "Visit GitHub", actionType: "github" }

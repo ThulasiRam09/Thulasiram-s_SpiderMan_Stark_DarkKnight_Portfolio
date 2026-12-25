@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
 import { 
   Briefcase, 
   Calendar, 
@@ -15,17 +16,48 @@ import {
   CheckCircle2,
   FileBadge,
   Maximize2,
-  X
+  X,
+  Zap
 } from 'lucide-react';
 import { experienceData, certificationsData, profileData } from '../data/portfolioData';
 import { CertificationItem } from '../types';
 import { BatmanEmblem } from './BatmanLogo';
+import { SpiderEmblem } from './SpiderEmblem';
+import { useTheme } from '../context/ThemeContext';
 import { soundManager } from '../utils/SoundManager';
+import { useModalBehavior } from '../hooks/useModalBehavior';
 
 export const Experience: React.FC = () => {
+  const { theme } = useTheme();
+  const isIronMan = theme === 'iron-man';
+  const isSpider = theme === 'spider-verse';
+  const isMatrix = theme === 'batcomputer';
+  const isLight = theme === 'gotham-day';
+
   const [activeCertIdx, setActiveCertIdx] = useState(0);
   const [isAutoPlay, setIsAutoPlay] = useState(true);
   const [lightboxCert, setLightboxCert] = useState<CertificationItem | null>(null);
+
+  // Scroll-synchronized superhero logo riding along the Mission Logs vertical timeline
+  const timelineRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress: timelineProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 70%', 'end 30%'],
+  });
+  const smoothTimeline = useSpring(timelineProgress, {
+    stiffness: 120,
+    damping: 26,
+    restDelta: 0.001,
+  });
+  const logoTop = useTransform(smoothTimeline, [0, 1], ['2%', '96%']);
+  const progressHeight = useTransform(smoothTimeline, [0, 1], ['0%', '100%']);
+
+  const closeLightbox = useCallback(() => {
+    soundManager.playClick();
+    setLightboxCert(null);
+  }, []);
+
+  useModalBehavior(!!lightboxCert, closeLightbox);
 
   // Slow glide timer for certificates showcase
   useEffect(() => {
@@ -56,26 +88,110 @@ export const Experience: React.FC = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-batman-gold/10 border border-batman-gold/30 text-batman-gold text-xs font-mono font-bold tracking-widest uppercase mb-4 shadow-batman">
-            <BatmanEmblem className="w-3.5 h-3.5" color="#F5C518" />
-            <span>Wayne Enterprises Operational Archives</span>
+          <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-widest uppercase mb-4 border ${
+            isIronMan
+              ? 'bg-[#E62429]/10 border-[#B5121B]/50 text-[#D6A84F] shadow-[0_0_20px_rgba(230,36,41,0.2)]'
+              : 'bg-batman-gold/10 border-batman-gold/30 text-batman-gold shadow-batman'
+          }`}>
+            {isSpider ? (
+              <SpiderEmblem size={14} color="#E32636" />
+            ) : isIronMan ? (
+              <Zap className="w-3.5 h-3.5 text-[#00D9FF] fill-[#00D9FF]" />
+            ) : (
+              <BatmanEmblem className="w-3.5 h-3.5" color={isMatrix ? "#00FF66" : isLight ? "#D4A900" : "#F5C518"} />
+            )}
+            <span>
+              {isSpider
+                ? 'SPIDER-MAN // MISSION ARCHIVES'
+                : isIronMan
+                ? 'Stark Industries Operational Archives'
+                : isMatrix
+                ? 'Matrix Execution Logs'
+                : 'Wayne Enterprises Operational Archives'}
+            </span>
           </div>
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black font-display tracking-wider text-theme-heading uppercase">
-            MISSION <span className="text-batman-gold">LOGS</span>
+            MISSION <span className={isSpider ? 'text-[#3B82F6]' : 'text-batman-gold'}>LOGS</span>
           </h2>
           <p className="mt-4 text-sm sm:text-base text-theme-muted font-sans leading-relaxed">
-            Investigative operational log detailing enterprise internships, machine learning deployments, hackathon architectures, and engineering milestones.
+            {isSpider
+              ? 'Hover over any mission module to rotate it and reveal full responsibilities, architecture notes, and tech stack.'
+              : isIronMan
+              ? 'Stark R&D engineering log detailing enterprise internships, machine learning deployments, hackathon architectures, and flight-ready milestones.'
+              : 'Investigative operational log detailing enterprise internships, machine learning deployments, hackathon architectures, and engineering milestones.'}
           </p>
           <div className="mt-6 flex items-center justify-center gap-2">
-            <span className="h-0.5 w-12 bg-batman-gold/50 rounded-full" />
-            <BatmanEmblem className="w-4 h-4" color="#F5C518" />
-            <span className="h-0.5 w-12 bg-batman-gold/50 rounded-full" />
+            <span className={`h-0.5 w-12 rounded-full ${isSpider ? 'bg-[#3B82F6]/60' : 'bg-batman-gold/50'}`} />
+            {isSpider ? (
+              <SpiderEmblem size={16} color="#E11D48" glow />
+            ) : isIronMan ? (
+              <Zap className="w-4 h-4 text-[#00D9FF] fill-[#00D9FF]" />
+            ) : (
+              <BatmanEmblem className="w-4 h-4" color={isMatrix ? "#00FF66" : isLight ? "#D4A900" : "#F5C518"} />
+            )}
+            <span className={`h-0.5 w-12 rounded-full ${isSpider ? 'bg-[#E11D48]/60' : 'bg-batman-gold/50'}`} />
           </div>
         </div>
 
-        {/* Vertical Investigation Timeline */}
-        <div className="relative max-w-5xl mx-auto mb-28">
-          <div className="absolute top-0 bottom-0 left-4 sm:left-1/2 -translate-x-1/2 w-0.5 bg-gradient-to-b from-batman-gold via-batman-gold/40 to-transparent pointer-events-none shadow-[0_0_12px_rgba(245,197,24,0.4)]" />
+        {/* Vertical Investigation Timeline with Scroll-Synced Theme Superhero Logo */}
+        <div ref={timelineRef} className="relative max-w-5xl mx-auto mb-28">
+          {/* Base timeline line */}
+          <div className={`absolute top-0 bottom-0 left-4 sm:left-1/2 -translate-x-1/2 w-[2px] pointer-events-none ${
+            isSpider
+              ? 'bg-[#3B82F6]/25'
+              : isIronMan
+              ? 'bg-[#00D9FF]/20'
+              : isMatrix
+              ? 'bg-[#00FF66]/20'
+              : isLight
+              ? 'bg-slate-300'
+              : 'bg-[#F5C518]/20'
+          }`} />
+
+          {/* Live animated progress fill line tied to actual scroll */}
+          <motion.div
+            style={{ height: progressHeight }}
+            className={`absolute top-0 left-4 sm:left-1/2 -translate-x-1/2 w-[3px] rounded-full pointer-events-none ${
+              isSpider
+                ? 'bg-gradient-to-b from-[#3B82F6] via-[#E11D48] to-[#E11D48] shadow-[0_0_12px_rgba(225,29,72,0.7)]'
+                : isIronMan
+                ? 'bg-gradient-to-b from-[#00D9FF] via-[#D6A84F] to-[#E62429] shadow-[0_0_12px_rgba(0,217,255,0.75)]'
+                : isMatrix
+                ? 'bg-gradient-to-b from-[#00FF66] to-[#00FF41] shadow-[0_0_12px_rgba(0,255,102,0.7)]'
+                : isLight
+                ? 'bg-gradient-to-b from-orange-400 to-orange-600'
+                : 'bg-gradient-to-b from-[#F5C518] to-[#D4A900] shadow-[0_0_12px_rgba(245,197,24,0.65)]'
+            }`}
+          />
+
+          {/* Single Moving Superhero Logo centered strictly on the timeline line */}
+          <motion.div
+            style={{ top: logoTop }}
+            className="absolute left-4 sm:left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none"
+          >
+            {isSpider ? (
+              <div className="w-11 h-11 rounded-full bg-[#071026] border-2 border-[#E11D48] flex items-center justify-center shadow-[0_0_24px_rgba(225,29,72,0.75)]">
+                <SpiderEmblem size={24} color="#E11D48" glow />
+              </div>
+            ) : isIronMan ? (
+              <div className="relative w-12 h-12 rounded-full bg-[#08090D] border-2 border-[#00D9FF] flex items-center justify-center shadow-[0_0_26px_rgba(0,217,255,0.85)]">
+                <div className="absolute inset-1 rounded-full border border-dashed border-[#D6A84F] animate-spin-slow" />
+                <Zap className="w-5 h-5 text-[#00D9FF] fill-[#00D9FF]" />
+              </div>
+            ) : isMatrix ? (
+              <div className="w-11 h-11 rounded-full bg-[#020703] border-2 border-[#00FF66] flex items-center justify-center shadow-[0_0_22px_rgba(0,255,102,0.75)]">
+                <Terminal className="w-5 h-5 text-[#00FF66]" />
+              </div>
+            ) : isLight ? (
+              <div className="w-10 h-10 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center shadow-lg">
+                <Briefcase className="w-4 h-4 text-orange-500" />
+              </div>
+            ) : (
+              <div className="w-11 h-11 rounded-full bg-[#111111] border-2 border-[#F5C518] flex items-center justify-center shadow-[0_0_24px_rgba(245,197,24,0.75)]">
+                <BatmanEmblem className="w-6 h-6" color="#F5C518" />
+              </div>
+            )}
+          </motion.div>
 
           <div className="space-y-12">
             {experienceData.map((item, idx) => {
@@ -89,62 +205,153 @@ export const Experience: React.FC = () => {
                   }`}
                 >
                   {/* Timeline Center Node */}
-                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 w-10 h-10 rounded-xl bg-gotham-surface border-2 border-batman-gold/50 flex items-center justify-center z-10 shadow-[0_0_15px_rgba(245,197,24,0.3)] hover:scale-110 transition-transform cursor-pointer group">
-                    <span className="font-mono text-[10px] font-black text-batman-gold">
+                  <div className={`absolute left-4 sm:left-1/2 -translate-x-1/2 w-10 h-10 rounded-xl border-2 flex items-center justify-center z-10 hover:scale-110 transition-transform cursor-pointer group ${
+                    isSpider
+                      ? 'bg-[#0D1B3D] border-[#3B82F6] shadow-[0_0_16px_rgba(59,130,246,0.45)]'
+                      : 'bg-gotham-surface border-batman-gold/50 shadow-[0_0_15px_rgba(245,197,24,0.3)]'
+                  }`}>
+                    <span className={`font-mono text-[10px] font-black ${isSpider ? 'text-[#E11D48]' : 'text-batman-gold'}`}>
                       0{idx + 1}
                     </span>
                   </div>
 
                   <div className="hidden sm:block sm:w-1/2" />
 
-                  {/* Mission Log Card */}
-                  <div className="w-full sm:w-1/2 pl-14 sm:pl-0 sm:px-10">
-                    <motion.div
-                      whileHover={{ y: -4 }}
-                      transition={{ duration: 0.3 }}
-                      className="p-6 sm:p-7 rounded-2xl bg-gotham-surface/90 backdrop-blur-xl border border-gotham-border hover:border-batman-gold/50 transition-all shadow-xl group relative overflow-hidden"
-                    >
-                      <div className="flex items-center justify-between mb-3 border-b border-gotham-border/60 pb-3">
-                        <div className="flex items-center gap-2">
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-widest uppercase bg-batman-gold/15 text-batman-gold border border-batman-gold/30">
-                            {item.badge}
-                          </span>
-                          <span className="text-[10px] font-mono text-theme-muted uppercase">
-                            LOG #{idx + 101}
-                          </span>
+                  {/* Mission Log Card: 3D Rotating Flip Card across ALL themes */}
+                  <div className="w-full sm:w-1/2 pl-12 pr-1 sm:pl-0 sm:px-8 lg:px-10">
+                    <div className="mission-flip-scene w-full min-h-[290px] sm:min-h-[300px]" tabIndex={0}>
+                      <div className="mission-flip-inner min-h-[290px] sm:min-h-[300px]">
+                        {/* Front Face */}
+                        <div className={`mission-flip-face absolute inset-0 p-6 sm:p-7 rounded-2xl border flex flex-col justify-between overflow-hidden ${
+                          isSpider
+                            ? 'bg-gradient-to-br from-[#0D1B3D] via-[#132652] to-[#071026] border-[#3B82F6]/50 shadow-[0_0_28px_rgba(37,99,235,0.28)]'
+                            : isIronMan
+                            ? 'bg-gradient-to-br from-[#1A080B] via-[#120608] to-[#08090D] border-[#B5121B]/55 shadow-[0_0_28px_rgba(230,36,41,0.22)]'
+                            : isMatrix
+                            ? 'bg-[#030704]/95 border-[#00FF66]/45 shadow-[0_0_25px_rgba(0,255,102,0.16)]'
+                            : isLight
+                            ? 'bg-white border-amber-400/50 shadow-xl'
+                            : 'bg-gotham-surface/95 backdrop-blur-xl border-[#F5C518]/35 shadow-xl'
+                        }`}>
+                          <div>
+                            <div className={`flex items-center justify-between mb-4 border-b pb-3 ${
+                              isSpider ? 'border-[#3B82F6]/25' : isIronMan ? 'border-[#B5121B]/30' : isLight ? 'border-slate-200' : 'border-gotham-border/60'
+                            }`}>
+                              <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-widest uppercase border ${
+                                isSpider
+                                  ? 'bg-[#E11D48]/20 text-[#F8FAFC] border-[#E11D48]/50'
+                                  : isIronMan
+                                  ? 'bg-[#E62429]/20 text-[#D6A84F] border-[#E62429]/45'
+                                  : isMatrix
+                                  ? 'bg-[#00FF66]/15 text-[#00FF66] border-[#00FF66]/40'
+                                  : 'bg-batman-gold/15 text-batman-gold border-batman-gold/30'
+                              }`}>
+                                {item.badge}
+                              </span>
+                              <span className={`text-[11px] font-mono font-semibold ${
+                                isSpider ? 'text-[#60A5FA]' : isIronMan ? 'text-[#00D9FF]' : 'text-batman-gold'
+                              }`}>
+                                {item.period}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-2 mb-2">
+                              {isSpider ? (
+                                <SpiderEmblem size={16} color="#E11D48" />
+                              ) : isIronMan ? (
+                                <Zap className="w-4 h-4 text-[#00D9FF]" />
+                              ) : (
+                                <BatmanEmblem className="w-4 h-4" color={isMatrix ? '#00FF66' : isLight ? '#D4A900' : '#F5C518'} />
+                              )}
+                              <span className="text-[10px] font-mono text-theme-muted uppercase tracking-widest">
+                                LOG #{idx + 101}
+                              </span>
+                            </div>
+                            <h3 className={`text-xl sm:text-2xl font-black font-display tracking-wide mb-1.5 leading-snug ${
+                              isLight ? 'text-slate-900' : 'text-theme-heading'
+                            }`}>
+                              {item.role}
+                            </h3>
+                            <p className={`text-sm font-semibold font-mono ${
+                              isSpider ? 'text-[#60A5FA]' : isIronMan ? 'text-[#D6A84F]' : 'text-batman-gold/90'
+                            }`}>
+                              {item.organization}
+                            </p>
+                          </div>
+                          <div className={`pt-4 border-t flex items-center justify-between text-[11px] font-mono text-theme-muted ${
+                            isSpider ? 'border-[#3B82F6]/25' : isLight ? 'border-slate-200' : 'border-gotham-border/50'
+                          }`}>
+                            <span className="truncate">{item.technologies.slice(0, 3).join(' • ')}</span>
+                            <span className={`font-bold tracking-wider uppercase whitespace-nowrap ml-2 ${
+                              isSpider ? 'text-[#E11D48]' : isIronMan ? 'text-[#00D9FF]' : 'text-batman-gold'
+                            }`}>
+                              Hover to Flip ↻
+                            </span>
+                          </div>
                         </div>
-                        <span className="text-xs font-mono font-semibold text-batman-gold">
-                          {item.period}
-                        </span>
+
+                        {/* Back Face (revealed on hover rotation) */}
+                        <div className={`mission-flip-face mission-flip-back absolute inset-0 p-6 sm:p-7 rounded-2xl border flex flex-col justify-between overflow-y-auto ${
+                          isSpider
+                            ? 'bg-gradient-to-br from-[#1E1038] via-[#0D1B3D] to-[#1A0B24] border-[#E11D48]/65 shadow-[0_0_36px_rgba(225,29,72,0.35)]'
+                            : isIronMan
+                            ? 'bg-gradient-to-br from-[#0B1628] via-[#1A080B] to-[#08090D] border-[#00D9FF]/60 shadow-[0_0_32px_rgba(0,217,255,0.25)]'
+                            : isMatrix
+                            ? 'bg-[#041208] border-[#00FF66]/70 shadow-[0_0_30px_rgba(0,255,102,0.25)]'
+                            : isLight
+                            ? 'bg-slate-50 border-amber-500 shadow-2xl'
+                            : 'bg-[#14120B] border-[#F5C518]/65 shadow-[0_0_30px_rgba(245,197,24,0.22)]'
+                        }`}>
+                          <div>
+                            <div className={`flex items-center justify-between mb-3 pb-2 border-b ${
+                              isSpider ? 'border-[#E11D48]/30' : isIronMan ? 'border-[#00D9FF]/30' : isLight ? 'border-amber-200' : 'border-batman-gold/30'
+                            }`}>
+                              <span className={`text-[10px] font-mono font-bold tracking-widest uppercase ${
+                                isSpider ? 'text-[#E11D48]' : isIronMan ? 'text-[#00D9FF]' : 'text-batman-gold'
+                              }`}>
+                                DECLASSIFIED // LOG #{idx + 101}
+                              </span>
+                              <span className={`text-[10px] font-mono ${isSpider ? 'text-[#93C5FD]' : 'text-theme-muted'}`}>
+                                {item.period}
+                              </span>
+                            </div>
+                            <ul className="space-y-2 mb-4">
+                              {item.description.map((point, pIdx) => (
+                                <li key={pIdx} className={`text-xs leading-relaxed flex items-start gap-2 ${
+                                  isLight ? 'text-slate-700' : 'text-theme-heading/90'
+                                }`}>
+                                  <span className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${
+                                    isSpider ? 'bg-[#3B82F6]' : isIronMan ? 'bg-[#00D9FF]' : 'bg-batman-gold'
+                                  }`} />
+                                  <span>{point}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                          <div className={`flex flex-wrap gap-1.5 pt-2.5 border-t ${
+                            isSpider ? 'border-[#3B82F6]/25' : isLight ? 'border-slate-200' : 'border-gotham-border/50'
+                          }`}>
+                            {item.technologies.map((tech) => (
+                              <span
+                                key={tech}
+                                className={`px-2 py-0.5 rounded-md text-[10px] font-mono border ${
+                                  isSpider
+                                    ? 'bg-[#071026] text-[#93C5FD] border-[#3B82F6]/40'
+                                    : isIronMan
+                                    ? 'bg-[#08090D] text-[#D6A84F] border-[#B5121B]/45'
+                                    : isMatrix
+                                    ? 'bg-[#020703] text-[#00FF66] border-[#00FF66]/40'
+                                    : isLight
+                                    ? 'bg-white text-slate-800 border-slate-300'
+                                    : 'bg-gotham-card text-theme-muted border-gotham-border'
+                                }`}
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
                       </div>
-
-                      <h3 className="text-lg sm:text-xl font-bold font-display tracking-wide text-theme-heading group-hover:text-batman-gold transition-colors">
-                        {item.role}
-                      </h3>
-                      <p className="text-xs sm:text-sm font-semibold text-batman-gold/90 font-mono mt-0.5 mb-4">
-                        {item.organization}
-                      </p>
-
-                      <ul className="space-y-2 mb-5">
-                        {item.description.map((point, pIdx) => (
-                          <li key={pIdx} className="text-xs sm:text-sm text-theme-muted leading-relaxed flex items-start gap-2.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-batman-gold mt-2 shrink-0 shadow-[0_0_6px_rgba(245,197,24,0.6)]" />
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <div className="flex flex-wrap gap-1.5 pt-3 border-t border-gotham-border/40">
-                        {item.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2 py-0.5 rounded-md bg-gotham-card text-[11px] font-mono text-theme-muted border border-gotham-border group-hover:border-batman-gold/30 group-hover:text-theme-heading transition-colors"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </motion.div>
+                    </div>
                   </div>
                 </div>
               );
@@ -256,7 +463,7 @@ export const Experience: React.FC = () => {
                           </span>
                           <span className="flex items-center gap-1.5 text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/25">
                             <ShieldCheck className="w-3.5 h-3.5" />
-                            VERIFIED GOTHAM CREDENTIAL
+                            {isIronMan ? 'VERIFIED STARK CREDENTIAL' : isMatrix ? 'VERIFIED NODE CREDENTIAL' : 'VERIFIED GOTHAM CREDENTIAL'}
                           </span>
                           {cert.duration && (
                             <span className="text-xs font-mono text-theme-muted">
@@ -450,68 +657,108 @@ export const Experience: React.FC = () => {
 
       </div>
 
-      {/* Lightbox Modal for Certificate High-Resolution Document Inspection */}
-      <AnimatePresence>
-        {lightboxCert && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setLightboxCert(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95 backdrop-blur-xl"
-          >
-            <button
-              onClick={() => setLightboxCert(null)}
-              className="absolute top-6 right-6 p-3 rounded-2xl bg-white/10 hover:bg-batman-gold hover:text-black text-white transition-all z-20"
-              aria-label="Close modal"
-            >
-              <X className="w-6 h-6" />
-            </button>
-
+      {/* Lightbox Modal for Certificate High-Resolution Document Inspection (Portaled above all sections) */}
+      {typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {lightboxCert && (
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-w-4xl max-h-[92vh] flex flex-col bg-gotham-surface border border-batman-gold/40 rounded-3xl overflow-hidden shadow-2xl relative"
+              onClick={closeLightbox}
+              className="fixed inset-0 z-[10050] flex items-center justify-center p-4 sm:p-8 bg-[#040406]/95 backdrop-blur-md overscroll-none"
+              role="dialog"
+              aria-modal="true"
+              aria-label={lightboxCert.title}
             >
-              <div className="max-h-[72vh] overflow-auto bg-black/80 p-2 flex items-center justify-center">
-                <img
-                  src={lightboxCert.imageUrl}
-                  alt={lightboxCert.title}
-                  className="max-h-[70vh] w-auto object-contain rounded-xl"
-                />
-              </div>
+              {/* Fixed Always-Visible Top-Right Close Button */}
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  closeLightbox();
+                }}
+                className={`fixed top-4 right-4 sm:top-6 sm:right-6 z-[10055] w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-md border transition-all duration-200 hover:scale-110 active:scale-95 shadow-2xl cursor-pointer ${
+                  isSpider
+                    ? 'bg-[#071026]/90 border-[#E11D48]/80 text-white hover:bg-[#E11D48]'
+                    : isIronMan
+                    ? 'bg-black/80 border-[#00D9FF]/70 text-[#00D9FF] hover:bg-[#E62429] hover:border-[#E62429] hover:text-white'
+                    : isMatrix
+                    ? 'bg-black/80 border-[#00FF66]/70 text-[#00FF66] hover:bg-[#00FF66] hover:text-black'
+                    : isLight
+                    ? 'bg-white/95 border-orange-500/70 text-[#111111] hover:bg-orange-500 hover:text-white'
+                    : 'bg-black/80 border-[#F5C518]/70 text-[#F5C518] hover:bg-[#F5C518] hover:text-black hover:shadow-[0_0_20px_rgba(245,197,24,0.6)]'
+                }`}
+                aria-label="Close certificate preview"
+                title="Close (ESC)"
+              >
+                <X className="w-5 h-5" />
+              </button>
 
-              <div className="p-6 bg-gotham-surface border-t border-gotham-border">
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-                  <span className="px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-batman-gold/15 text-batman-gold border border-batman-gold/30">
-                    {lightboxCert.category}
-                  </span>
-                  <a
-                    href={lightboxCert.driveLink || profileData.certificatesDriveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-xl bg-batman-gold text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-batman-yellow transition-all flex items-center gap-1.5"
-                  >
-                    <span>Open in Google Drive</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+              <motion.div
+                initial={{ scale: 0.9, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.92, opacity: 0 }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+                onClick={(e) => e.stopPropagation()}
+                className={`max-w-4xl w-full max-h-[88vh] flex flex-col rounded-3xl overflow-hidden shadow-2xl relative border ${
+                  isIronMan
+                    ? 'bg-[#08090D] border-[#E62429]/60 shadow-[0_0_60px_rgba(230,36,41,0.3)]'
+                    : isMatrix
+                    ? 'bg-[#030704] border-[#00FF66]/60 shadow-[0_0_60px_rgba(0,255,102,0.25)]'
+                    : 'bg-[#0E0E0E] border-[#F5C518]/50 shadow-[0_0_60px_rgba(245,197,24,0.25)]'
+                }`}
+              >
+                <div className="max-h-[66vh] bg-black p-2 sm:p-4 flex items-center justify-center overflow-hidden">
+                  <img
+                    src={lightboxCert.imageUrl}
+                    alt={lightboxCert.title}
+                    className="max-h-[62vh] max-w-full w-auto h-auto object-contain rounded-xl"
+                  />
                 </div>
 
-                <h3 className="text-xl font-bold font-sans text-white mb-1">
-                  {lightboxCert.title}
-                </h3>
-                
-                <p className="text-xs font-mono text-slate-400">
-                  Issued by: {lightboxCert.issuer} {lightboxCert.duration && `• ${lightboxCert.duration}`}
-                </p>
-              </div>
+                <div className="p-5 sm:p-6 bg-[#111111] border-t border-white/10">
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+                    <span className={`px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase border ${
+                      isIronMan
+                        ? 'bg-[#E62429]/15 text-[#D6A84F] border-[#E62429]/40'
+                        : isMatrix
+                        ? 'bg-[#00FF66]/15 text-[#00FF66] border-[#00FF66]/40'
+                        : 'bg-[#F5C518]/15 text-[#F5C518] border-[#F5C518]/40'
+                    }`}>
+                      {lightboxCert.category}
+                    </span>
+                    <a
+                      href={lightboxCert.driveLink || profileData.certificatesDriveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`px-4 py-2 rounded-xl font-mono text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 ${
+                        isIronMan
+                          ? 'bg-gradient-to-r from-[#E62429] to-[#B5121B] text-white'
+                          : isMatrix
+                          ? 'bg-[#00FF66] text-black'
+                          : 'bg-[#F5C518] text-black hover:bg-[#D4A900]'
+                      }`}
+                    >
+                      <span>Open in Google Drive</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+
+                  <h3 className="text-lg sm:text-xl font-bold font-sans text-white mb-1">
+                    {lightboxCert.title}
+                  </h3>
+                  
+                  <p className="text-xs font-mono text-slate-300">
+                    Issued by: {lightboxCert.issuer} {lightboxCert.duration && `• ${lightboxCert.duration}`}
+                  </p>
+                </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
     </section>
   );

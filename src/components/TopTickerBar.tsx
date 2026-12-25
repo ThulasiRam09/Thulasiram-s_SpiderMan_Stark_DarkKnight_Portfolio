@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 import { BatmanLogo } from './BatmanLogo';
+import { SpiderEmblem } from './SpiderEmblem';
 import { Zap } from 'lucide-react';
 
 export const TopTickerBar: React.FC = () => {
@@ -25,10 +26,17 @@ export const TopTickerBar: React.FC = () => {
   }, []);
 
   const isIronMan = theme === 'iron-man';
+  const isSpider = theme === 'spider-verse';
   const isMatrix = theme === 'batcomputer';
   const isLight = theme === 'gotham-day';
 
-  const barStyle: React.CSSProperties = isIronMan
+  const barStyle: React.CSSProperties = isSpider
+    ? {
+        background: 'linear-gradient(90deg, #071026 0%, #0D1B3D 45%, #1E3A8A 65%, #071026 100%)',
+        borderBottom: '1px solid rgba(59, 130, 246, 0.5)',
+        boxShadow: '0 2px 18px rgba(37, 99, 235, 0.25)',
+      }
+    : isIronMan
     ? {
         background: 'linear-gradient(90deg, #08090D 0%, #1A080B 40%, #2A090D 50%, #1A080B 60%, #08090D 100%)',
         borderBottom: '1px solid rgba(181, 18, 27, 0.5)',
@@ -60,7 +68,9 @@ export const TopTickerBar: React.FC = () => {
     ? '#475569' 
     : '#8E8E93';
 
-  const accentColor = isIronMan 
+  const accentColor = isSpider
+    ? '#E32636'
+    : isIronMan 
     ? '#E62429' 
     : isMatrix 
     ? '#00FF66' 
@@ -96,7 +106,14 @@ export const TopTickerBar: React.FC = () => {
             repeat: Infinity,
           }}
         >
-          {isIronMan ? (
+          {isSpider ? (
+            <div className="flex items-center gap-1">
+              <SpiderEmblem size={14} color="#E11D48" glow />
+              <span className="text-[9px] font-bold tracking-wider hidden md:inline" style={{ color: '#60A5FA' }}>
+                SPIDER-MAN
+              </span>
+            </div>
+          ) : isIronMan ? (
             <div className="flex items-center gap-1">
               <Zap 
                 className="w-3.5 h-3.5 fill-[#E62429] text-[#00D9FF]" 

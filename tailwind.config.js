@@ -41,6 +41,18 @@ export default {
           border: '#1E2D4A',
           glowCyan: 'rgba(0, 217, 255, 0.35)',
           glowRed: 'rgba(230, 36, 41, 0.4)',
+        },
+        spidey: {
+          bg: '#07090D',
+          symbiote: '#050505',
+          red: '#E32636',
+          venom: '#8B0000',
+          iron: '#B5121B',
+          gold: '#D6A84F',
+          cyan: '#00D9FF',
+          silver: '#BFC7D5',
+          white: '#F5F5F5',
+          muted: '#A6A6B0',
         }
       },
       fontFamily: {

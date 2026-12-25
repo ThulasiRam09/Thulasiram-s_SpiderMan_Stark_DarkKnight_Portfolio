@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { BatmanLogo } from './BatmanLogo';
+import { SpiderEmblem } from './SpiderEmblem';
 import { Zap, Crosshair, Shield } from 'lucide-react';
 
 type IronManCursorMode = 'reactor' | 'hud' | 'repulsor';
@@ -12,6 +13,7 @@ export const BatmanCursor: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [ironManMode, setIronManMode] = useState<IronManCursorMode>('reactor');
   const [showModeTooltip, setShowModeTooltip] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     if (window.matchMedia('(pointer: coarse)').matches) return;
@@ -42,9 +44,10 @@ export const BatmanCursor: React.FC = () => {
   }, [isVisible]);
 
   const isIronMan = theme === 'iron-man';
+  const isSpider = theme === 'spider-verse';
   const isMatrix = theme === 'batcomputer';
   const isLight = theme === 'gotham-day';
-  const accentColor = isMatrix ? '#00FF66' : isIronMan ? '#E62429' : isLight ? '#D4A900' : '#F5C518';
+  const accentColor = isMatrix ? '#00FF66' : isIronMan || isSpider ? '#E32636' : isLight ? '#D4A900' : '#F5C518';
 
   const cycleCursorMode = () => {
     setIronManMode((prev) => {
@@ -93,7 +96,7 @@ export const BatmanCursor: React.FC = () => {
       {/* ── Floating Cursor Overlay (Desktop Only) ── */}
       {isVisible && (
         <div
-          className="fixed pointer-events-none z-[9999] transition-transform duration-75 ease-out -translate-x-1/2 -translate-y-1/2 hidden md:block"
+          className="fixed pointer-events-none z-[10060] transition-transform duration-75 ease-out -translate-x-1/2 -translate-y-1/2 hidden md:block"
           style={{ left: `${pos.x}px`, top: `${pos.y}px` }}
         >
           {isIronMan ? (
@@ -113,15 +116,24 @@ export const BatmanCursor: React.FC = () => {
               />
 
               {/* Reduced, Crisp Circular Arc Reactor Icon (24px default, 28px hover) */}
-              <img
-                src="/images/ironman/ironman_cursor_clean.png"
-                alt="Iron Man Cursor"
-                className="w-6 h-6 object-contain pointer-events-none"
-                style={{
-                  filter: currentMode.glow,
-                  transition: 'filter 0.25s ease',
-                }}
-              />
+              {!imgError ? (
+                <img
+                  src="/images/ironman/ironman_cursor_clean.png"
+                  alt="Iron Man Cursor"
+                  onError={() => setImgError(true)}
+                  className="w-6 h-6 object-contain pointer-events-none rounded-full"
+                  style={{
+                    filter: currentMode.glow,
+                    transition: 'filter 0.25s ease',
+                  }}
+                />
+              ) : (
+                <svg viewBox="0 0 32 32" className="w-6 h-6 pointer-events-none" style={{ filter: currentMode.glow }}>
+                  <circle cx="16" cy="16" r="13" fill="#08090D" stroke={currentMode.borderColor} strokeWidth="2" />
+                  <circle cx="16" cy="16" r="8" fill="none" stroke="#00D9FF" strokeWidth="1.5" strokeDasharray="3 2" />
+                  <circle cx="16" cy="16" r="4" fill="#FFFFFF" />
+                </svg>
+              )}
 
               {/* Mode-Specific HUD Ring */}
               {ironManMode === 'hud' && (
@@ -156,7 +168,11 @@ export const BatmanCursor: React.FC = () => {
                 style={{ borderColor: accentColor }}
               />
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <BatmanLogo size={13} glow={false} color={accentColor} />
+                {isSpider ? (
+                  <SpiderEmblem size={14} glow={false} color="#E32636" />
+                ) : (
+                  <BatmanLogo size={13} glow={false} color={accentColor} />
+                )}
               </div>
             </div>
           )}

@@ -92,7 +92,7 @@ export const projectsData: Project[] = [
     isHighlight: true,
     badgeText: "Full-Stack Game",
     iconName: "Trophy",
-    screenshotUrl: "/images/gallery/friends_college_hall.jpg",
+    screenshotUrl: "/images/projects/handcricket-arena.jpg",
     description: "An engaging online multiplayer and algorithmic bot hand-cricket web game that digitizes the classic schoolyard hand game into an interactive responsive experience.",
     fullDescription: "HandCricket Arena brings the beloved hand-cricket format to the web with an interactive gaming UI, intelligent bot decision heuristics, live match scoreboard tracking, target calculation, and sound effects. The game evaluates user number inputs against computer plays in real time, determining runs, wickets, innings switches, and match summaries.",
     problemStatement: "Traditional hand-cricket lacks a digitized, fair, and accessible web format for quick matches with friends or responsive bot opponents.",
@@ -107,7 +107,34 @@ export const projectsData: Project[] = [
     architectureDetails: "Component-driven frontend managing stateful game phases (Toss -> Innings 1 -> Target Chase -> Result) with modular game math modules.",
     myContribution: "Programmed the complete game state machine, developed the bot move selection algorithm, and styled the match interface for mobile and desktop screens.",
     githubUrl: "https://github.com/ThulasiRam09/HandCricket-Arena-.git",
-    liveUrl: ""
+    liveUrl: "https://handcricket-arena.vercel.app/"
+  },
+  {
+    id: "chess-arena",
+    caseFileNumber: "CASE FILE #008",
+    title: "Chess Arena – Online Multiplayer Chess Platform",
+    subtitle: "Glassmorphism Full-Stack Chess Platform with Stockfish 16 AI & Socket.IO",
+    category: "Full-Stack Real-Time",
+    featured: true,
+    isHighlight: true,
+    badgeText: "Featured • Live on Render",
+    iconName: "Crown",
+    screenshotUrl: "/images/projects/chess-arena.png",
+    description: "An interactive online chess platform featuring AI-powered gameplay, real-time multiplayer matches, customizable chessboards, and personalized gaming experiences. Players can challenge computer opponents or invite friends to private chess rooms.",
+    fullDescription: "A modern glassmorphism chess gaming platform engineered to provide an engaging chess experience through adaptive Stockfish 16 NNUE AI opponents and server-validated real-time multiplayer gameplay. Supports private game rooms with shareable invite links, custom board and piece color themes, daily puzzles, match replays, exit protection, and persistent match history via JWT authentication or instant Guest Mode.",
+    problemStatement: "Browser-based chess tools often suffer from sluggish UI feedback, unvalidated client-side multiplayer state, or lack seamless room invites and visual customization.",
+    proposedSolution: "Built a glassmorphism React + TypeScript client synced in real time over Socket.IO WebSockets to an Express.js + Node.js server with server-side chess.js move validation, Stockfish 16 NNUE WASM AI, and PostgreSQL persistence.",
+    technologies: ["React.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Node.js", "Express.js", "Socket.IO", "chess.js", "Stockfish", "PostgreSQL"],
+    features: [
+      "Play Against Stockfish 16 NNUE AI (5 adaptive skill levels)",
+      "Real-time multiplayer chess with server-validated Socket.IO rooms & private invites",
+      "Customizable glassmorphism chessboard themes & multiple piece color sets",
+      "JWT user authentication, instant Guest Mode, match history, replays & daily puzzles"
+    ],
+    architectureDetails: "Frontend: React 18, TypeScript, Tailwind CSS, and Framer Motion with ExitGuard & theme customization contexts. Backend: Node.js + Express.js REST APIs and Socket.IO room handlers validating legal moves via chess.js. Engine & Storage: Stockfish 16 WASM AI + PostgreSQL (pg) with JWT & bcrypt authentication.",
+    myContribution: "Designed and implemented the complete full-stack architecture including Socket.IO multiplayer room sync, Stockfish 16 integration, JWT/Guest auth, customizable UI themes, and Render production deployment.",
+    githubUrl: "https://github.com/ThulasiRam09/Thulasiram-Chess_Game",
+    liveUrl: "https://thulasiram-chess-game.onrender.com/"
   },
   {
     id: "ai-code-reviewer",
@@ -251,7 +278,8 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: "MySQL", level: "Primary DBMS", description: "Relational Schema Design, Foreign Keys, Index Optimization, Prepared Statements", highlight: true },
       { name: "H2 Database", level: "Competent", description: "In-memory testing, lightweight microservices prototyping" },
-      { name: "DBMS Fundamentals", level: "Proficient", description: "ACID Properties, Normalization (1NF–3NF), Concurrency Control" }
+      { name: "DBMS Fundamentals", level: "Proficient", description: "ACID Properties, Normalization (1NF–3NF), Concurrency Control" },
+      { name: "CS & System Design", level: "Proficient", description: "Object-Oriented Programming (OOP), Data Structures & Algorithms, System Design Fundamentals" }
     ]
   },
   {
@@ -449,14 +477,14 @@ export const educationData: EducationItem[] = [
 
 export const experienceData: ExperienceItem[] = [
   {
-    role: "Smart Procurement & Vendor Management Lead Intern",
+    role: "Java Backend Intern — Infosys Springboard Internship 7.0",
     organization: "Infosys Springboard",
-    period: "2024",
+    period: "Aug 2026 – Oct 2026",
     badge: "Enterprise Java",
     type: "internship",
     description: [
-      "Engineered an enterprise procurement and vendor management system utilizing Spring Boot, Spring Data JPA, Hibernate, and MySQL.",
-      "Automated the Request for Quotation (RFQ) cycle, vendor compliance scorecards, and secure purchase order audit logs."
+      "Developed REST APIs in Spring Boot for employees to submit purchase requisitions visible to managers for approval, and for admins to add and remove vendors, enforced through role-based access control.",
+      "Developed layered architecture (Controller, Service, Repository, Entity) with global exception handling and audit logging of all approvals."
     ],
     technologies: ["Spring Boot", "Spring Data JPA", "Hibernate", "MySQL", "REST APIs", "Java"]
   },

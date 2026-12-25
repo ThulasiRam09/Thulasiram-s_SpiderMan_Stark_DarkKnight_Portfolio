@@ -1,98 +1,84 @@
 import React from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
-import { BatmanLogo } from './BatmanLogo';
-import { Zap } from 'lucide-react';
 
 export const BatScrollVoyager: React.FC = () => {
   const { theme } = useTheme();
   const { scrollYProgress } = useScroll();
 
-  // Smooth physics spring for organic, weightful flight
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 85,
     damping: 25,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
 
-  // Scale: zooms forward toward viewer as you scroll down (from 0.7 to 2.2)
-  const scale = useTransform(smoothProgress, [0, 0.5, 1], [0.75, 1.45, 2.2]);
-  
-  // Y position: glides vertically through Gotham's atmosphere
-  const y = useTransform(smoothProgress, [0, 1], [-40, window.innerHeight * 0.75 || 600]);
-  
-  // Opacity: stays cinematic and non-intrusive
-  const opacity = useTransform(smoothProgress, [0, 0.05, 0.9, 1], [0.25, 0.75, 0.75, 0.3]);
-  
-  // Subtle banking rotation
-  const rotateZ = useTransform(smoothProgress, [0, 0.3, 0.7, 1], [0, 6, -6, 0]);
-  const rotateX = useTransform(smoothProgress, [0, 1], [20, -15]);
+  // For Spider-Man mode: Spider-Man rides down the web with MJ directly BELOW his web tip
+  const webHeight = useTransform(smoothProgress, [0, 1], ['8%', '76%']);
+  const spideyTop = useTransform(smoothProgress, [0, 1], ['8%', '76%']);
 
-  if (theme === 'gotham-day') return null;
-
-  const isBatman = theme === 'gotham-night';
-  const isIronMan = theme === 'iron-man';
-  const isMatrix = theme === 'batcomputer';
+  // Gliders removed from Batman, Iron Man, Matrix, and Light themes
+  if (theme !== 'spider-verse') return null;
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-20 overflow-hidden flex items-start justify-end pr-6 sm:pr-14 pt-24 select-none">
-      <motion.div
-        style={{
-          scale,
-          y,
-          opacity,
-          rotateZ,
-          rotateX,
-          perspective: 1000
-        }}
-        className="relative flex items-center justify-center pointer-events-none"
-      >
-        {/* Batman Mode: Glowing Batwing / Bat-Symbol zooming forward */}
-        {isBatman && (
-          <div className="relative flex items-center justify-center">
-            {/* Ambient gold wing glow */}
-            <div className="absolute w-44 h-44 rounded-full bg-gradient-radial from-[#F5C518]/30 via-[#D4A900]/10 to-transparent blur-2xl animate-bat-pulse" />
-            
-            {/* Wing sound wave trail */}
-            <div className="absolute -inset-4 rounded-full border border-[#F5C518]/20 animate-ping opacity-40" />
+    <div
+      className="fixed top-28 bottom-28 right-2.5 z-20 w-11 pointer-events-none select-none hidden xl:flex flex-col items-center"
+      aria-hidden="true"
+    >
+      {/* Clean vertical track lifted above the JARVIS button */}
+      <div className="relative w-full h-full rounded-full overflow-hidden border border-[#3B82F6]/40 bg-[#071026]/65 backdrop-blur-sm shadow-[0_0_24px_rgba(37,99,235,0.28)]">
+        {/* Subtle reference art tint */}
+        <img
+          src="/assets/marvel/spiderman/web-catch-scroll.jpg"
+          alt=""
+          className="w-full h-full object-cover object-center opacity-20 mix-blend-lighten"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#071026]/55 via-transparent to-[#071026]/70" />
 
-            {/* Emblem */}
-            <div className="relative filter drop-shadow-[0_0_25px_rgba(245,197,24,0.7)]">
-              <BatmanLogo size={90} className="text-[#F5C518]" glow />
-            </div>
+        {/* Active taut silver-white web strand ending RIGHT at Spider-Man */}
+        <motion.div
+          style={{ height: webHeight }}
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[2px] bg-gradient-to-b from-[#FFFFFF] via-[#E2E8F0] to-[#3B82F6] shadow-[0_0_10px_rgba(255,255,255,0.9)]"
+        />
 
-            {/* Altitude Telemetry Pin */}
-            <div className="absolute -bottom-5 font-mono text-[9px] text-[#F5C518]/60 tracking-widest uppercase">
-              ALT: GLIDE ACTIVE
-            </div>
-          </div>
-        )}
+        {/* Spider-Man + short downward web line + MJ directly BELOW the web */}
+        <motion.div
+          style={{ top: spideyTop }}
+          className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center"
+        >
+          {/* Hanging Spider-Man Silhouette */}
+          <svg
+            viewBox="0 0 60 66"
+            className="w-7 h-8 sm:w-8 sm:h-9 -mt-2 drop-shadow-[0_0_10px_rgba(225,29,72,0.9)]"
+          >
+            <path d="M30 0 L30 18" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" />
+            <circle cx="30" cy="21" r="6" fill="#0F172A" stroke="#E11D48" strokeWidth="1.5" />
+            <ellipse cx="28" cy="21" rx="1.8" ry="1" fill="#FFFFFF" transform="rotate(-15 28 21)" />
+            <ellipse cx="32" cy="21" rx="1.8" ry="1" fill="#FFFFFF" transform="rotate(15 32 21)" />
+            <path d="M26 27 L34 27 L36 42 L24 42 Z" fill="#1E3A8A" stroke="#E11D48" strokeWidth="1.2" />
+            <path d="M26 42 L18 51 L24 58" stroke="#E11D48" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M34 42 L42 50 L36 58" stroke="#E11D48" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M30 40 L30 66" stroke="#FFFFFF" strokeWidth="2" />
+          </svg>
 
-        {/* Iron Man Mode: Stark Arc Repulsor Flight Node */}
-        {isIronMan && (
-          <div className="relative flex items-center justify-center">
-            <div className="absolute w-44 h-44 rounded-full bg-gradient-radial from-[#00D9FF]/30 via-[#E62429]/15 to-transparent blur-2xl animate-pulse" />
-            <div className="w-20 h-20 rounded-full border-2 border-[#00D9FF] bg-[#050D18]/80 backdrop-blur-md flex items-center justify-center shadow-[0_0_35px_#00D9FF]">
-              <div className="w-10 h-10 rounded-full border border-dashed border-[#00D9FF] animate-spin-slow flex items-center justify-center">
-                <Zap className="w-5 h-5 text-[#00D9FF] fill-[#00D9FF] animate-pulse" />
-              </div>
-            </div>
-            <div className="absolute -bottom-5 font-mono text-[9px] text-[#00D9FF]/80 tracking-widest uppercase">
-              REPULSOR: THRUST
-            </div>
-          </div>
-        )}
+          {/* Connecting web strand from Spidey to MJ */}
+          <div className="w-[1.5px] h-7 sm:h-9 bg-gradient-to-b from-[#FFFFFF] via-[#E2E8F0] to-[#3B82F6] shadow-[0_0_8px_rgba(255,255,255,0.85)]" />
 
-        {/* Matrix Mode: Neon Green Cyber Bat Token */}
-        {isMatrix && (
-          <div className="relative flex items-center justify-center filter drop-shadow-[0_0_20px_#00FF66]">
-            <BatmanLogo size={80} className="text-[#00FF66]" glow />
-            <div className="absolute -bottom-5 font-mono text-[9px] text-[#00FF66]/80 tracking-widest">
-              0xBAT_GLIDE
-            </div>
-          </div>
-        )}
-      </motion.div>
+          {/* Falling MJ Silhouette hanging DIRECTLY below the web */}
+          <svg
+            viewBox="0 0 64 42"
+            className="w-8 sm:w-10 h-6 sm:h-7 -mt-0.5 drop-shadow-[0_0_10px_rgba(255,255,255,0.85)]"
+          >
+            <path d="M32 0 L24 11 M32 0 L32 12 M32 0 L40 11" stroke="#FFFFFF" strokeWidth="1.2" />
+            <path
+              d="M10 28 Q22 10 34 12 Q46 14 54 30 L48 32 Q40 20 30 19 Q20 19 15 31 Z"
+              fill="#0F172A"
+              stroke="#E2E8F0"
+              strokeWidth="1.3"
+            />
+            <circle cx="13" cy="24" r="4.2" fill="#0F172A" stroke="#E11D48" strokeWidth="1" />
+          </svg>
+        </motion.div>
+      </div>
     </div>
   );
 };
