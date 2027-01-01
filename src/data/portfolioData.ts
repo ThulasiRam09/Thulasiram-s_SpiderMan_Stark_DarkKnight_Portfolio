@@ -385,6 +385,16 @@ export const galleryItems: GalleryItem[] = [
     imageUrl: "/images/gallery/life_classroom.jpg"
   },
   {
+    id: "life-royal-enfield",
+    title: "Royal Enfield Bullet & Open Roads",
+    category: "myself",
+    categoryLabel: "Myself & Life",
+    location: "Tirupati, India",
+    caption: "Unwinding outdoors alongside the orange Royal Enfield Bullet between intense backend architecture and competitive programming builds.",
+    imageUrl: "/images/gallery/royal_enfield_ride.jpg",
+    featured: true
+  },
+  {
     id: "life-6",
     title: "Candid College Corridor",
     category: "myself",
@@ -403,16 +413,6 @@ export const galleryItems: GalleryItem[] = [
     location: "Marina Beach, Chennai",
     caption: "Listening to the roar of the Bay of Bengal surf along the famous Marina shoreline.",
     imageUrl: "/images/gallery/beach_marina_waves_walk.jpg",
-    featured: true
-  },
-  {
-    id: "life-royal-enfield",
-    title: "Royal Enfield & Open Roads",
-    category: "myself",
-    categoryLabel: "Myself & Life",
-    location: "Tirupati, India",
-    caption: "Unwinding outdoors alongside the orange Royal Enfield between intense backend architecture and competitive programming builds.",
-    imageUrl: "/images/gallery/royal_enfield_ride.jpg",
     featured: true
   },
   {

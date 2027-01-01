@@ -463,7 +463,7 @@ export const Experience: React.FC = () => {
                           </span>
                           <span className="flex items-center gap-1.5 text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/25">
                             <ShieldCheck className="w-3.5 h-3.5" />
-                            {isIronMan ? 'VERIFIED STARK CREDENTIAL' : isMatrix ? 'VERIFIED NODE CREDENTIAL' : 'VERIFIED GOTHAM CREDENTIAL'}
+                            {isSpider ? 'VERIFIED EARTH-616 CREDENTIAL' : isIronMan ? 'VERIFIED STARK CREDENTIAL' : isMatrix ? 'VERIFIED NODE CREDENTIAL' : isLight ? 'VERIFIED CREDENTIAL' : 'VERIFIED GOTHAM CREDENTIAL'}
                           </span>
                           {cert.duration && (
                             <span className="text-xs font-mono text-theme-muted">
@@ -702,14 +702,20 @@ export const Experience: React.FC = () => {
                 transition={{ duration: 0.25, ease: 'easeOut' }}
                 onClick={(e) => e.stopPropagation()}
                 className={`max-w-4xl w-full max-h-[88vh] flex flex-col rounded-3xl overflow-hidden shadow-2xl relative border ${
-                  isIronMan
+                  isSpider
+                    ? 'bg-[#071026] border-[#E11D48]/70 shadow-[0_0_65px_rgba(37,99,235,0.45)]'
+                    : isIronMan
                     ? 'bg-[#08090D] border-[#E62429]/60 shadow-[0_0_60px_rgba(230,36,41,0.3)]'
                     : isMatrix
                     ? 'bg-[#030704] border-[#00FF66]/60 shadow-[0_0_60px_rgba(0,255,102,0.25)]'
+                    : isLight
+                    ? 'bg-white border-slate-200 shadow-2xl'
                     : 'bg-[#0E0E0E] border-[#F5C518]/50 shadow-[0_0_60px_rgba(245,197,24,0.25)]'
                 }`}
               >
-                <div className="max-h-[66vh] bg-black p-2 sm:p-4 flex items-center justify-center overflow-hidden">
+                <div className={`max-h-[66vh] p-2 sm:p-4 flex items-center justify-center overflow-hidden ${
+                  isLight ? 'bg-[#F3F4F6]' : 'bg-black'
+                }`}>
                   <img
                     src={lightboxCert.imageUrl}
                     alt={lightboxCert.title}
@@ -717,13 +723,27 @@ export const Experience: React.FC = () => {
                   />
                 </div>
 
-                <div className="p-5 sm:p-6 bg-[#111111] border-t border-white/10">
+                <div className={`p-5 sm:p-6 border-t ${
+                  isSpider
+                    ? 'bg-[#0D1B3D] border-[#3B82F6]/35'
+                    : isIronMan
+                    ? 'bg-[#0E131D] border-[#00D9FF]/25'
+                    : isMatrix
+                    ? 'bg-[#020A04] border-[#00FF66]/25'
+                    : isLight
+                    ? 'bg-white border-slate-200'
+                    : 'bg-[#111111] border-white/10'
+                }`}>
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
                     <span className={`px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase border ${
-                      isIronMan
+                      isSpider
+                        ? 'bg-[#E11D48]/18 text-[#F8FAFC] border-[#E11D48]/50'
+                        : isIronMan
                         ? 'bg-[#E62429]/15 text-[#D6A84F] border-[#E62429]/40'
                         : isMatrix
                         ? 'bg-[#00FF66]/15 text-[#00FF66] border-[#00FF66]/40'
+                        : isLight
+                        ? 'bg-orange-500/12 text-orange-600 border-orange-500/40'
                         : 'bg-[#F5C518]/15 text-[#F5C518] border-[#F5C518]/40'
                     }`}>
                       {lightboxCert.category}
@@ -733,10 +753,14 @@ export const Experience: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`px-4 py-2 rounded-xl font-mono text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 ${
-                        isIronMan
+                        isSpider
+                          ? 'bg-gradient-to-r from-[#E11D48] to-[#2563EB] text-white shadow-[0_0_20px_rgba(37,99,235,0.45)] hover:brightness-110'
+                          : isIronMan
                           ? 'bg-gradient-to-r from-[#E62429] to-[#B5121B] text-white'
                           : isMatrix
                           ? 'bg-[#00FF66] text-black'
+                          : isLight
+                          ? 'bg-orange-500 text-white hover:bg-orange-600'
                           : 'bg-[#F5C518] text-black hover:bg-[#D4A900]'
                       }`}
                     >
@@ -745,11 +769,11 @@ export const Experience: React.FC = () => {
                     </a>
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold font-sans text-white mb-1">
+                  <h3 className={`text-lg sm:text-xl font-bold font-sans mb-1 ${isLight ? 'text-[#111111]' : 'text-white'}`}>
                     {lightboxCert.title}
                   </h3>
                   
-                  <p className="text-xs font-mono text-slate-300">
+                  <p className={`text-xs font-mono ${isLight ? 'text-slate-600' : 'text-slate-300'}`}>
                     Issued by: {lightboxCert.issuer} {lightboxCert.duration && `• ${lightboxCert.duration}`}
                   </p>
                 </div>
