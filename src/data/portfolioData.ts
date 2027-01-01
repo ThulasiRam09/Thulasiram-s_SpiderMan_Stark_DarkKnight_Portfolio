@@ -437,15 +437,6 @@ export const galleryItems: GalleryItem[] = [
     featured: true
   },
   {
-    id: "trip-2",
-    title: "Gazing into the Canopy",
-    category: "trips",
-    categoryLabel: "Tirumala & Trips",
-    location: "Seshachalam Hills, Tirupati",
-    caption: "Surrounded by lush green trees reaching into the sky; pure serenity.",
-    imageUrl: "/images/gallery/trip_nature.jpg"
-  },
-  {
     id: "trip-3",
     title: "Sunset Silhouette at the Lake",
     category: "trips",
