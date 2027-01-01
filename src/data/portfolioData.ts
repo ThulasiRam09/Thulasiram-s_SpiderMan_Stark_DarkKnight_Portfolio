@@ -137,6 +137,35 @@ export const projectsData: Project[] = [
     liveUrl: "https://thulasiram-chess-game.onrender.com/"
   },
   {
+    id: "code-arena",
+    caseFileNumber: "CASE FILE #009",
+    title: "CodeArena — Competitive Programming & Real-Time 1v1 Coding Arena",
+    subtitle: "Compete. Code. Conquer. • Monaco IDE, WebSocket 1v1 Duels & Judge0 CE",
+    category: "Full-Stack & Distributed Systems",
+    featured: true,
+    isHighlight: true,
+    badgeText: "Featured • Live Demo In Progress",
+    iconName: "Code2",
+    screenshotUrl: "/images/projects/codearena.png",
+    description: "A full-stack competitive programming platform featuring an in-browser Monaco IDE, real-time WebSocket 1v1 coding duels, rated contests, and sandboxed multi-language code execution. Built with React 19, TypeScript, Three.js/WebGL2, Java 21, Spring Boot 3.4, and Dockerized Judge0 CE.",
+    fullDescription: "CodeArena is a production-style competitive programming platform inspired by LeetCode and Codeforces. It combines a distraction-free multi-language IDE with real-time multiplayer battles, rated contests, analytics, and an admin problem-management suite — all styled in a custom Obsidian Gold / Warm Ivory design system.",
+    problemStatement: "Traditional coding practice sites separate solo problem solving from real-time competitive duels and rarely provide self-hostable sandboxed execution with strict visible/hidden test isolation.",
+    proposedSolution: "A full-stack Java 21 + Spring Boot 3.4 and React 19 + TypeScript platform combining a resizable Monaco IDE, STOMP WebSocket multiplayer rooms, rated contests, and Dockerized Judge0 CE sandboxed code execution.",
+    technologies: ["Java 21", "Spring Boot 3.4", "React 19", "TypeScript", "WebSockets (STOMP)", "JWT Security", "Monaco Editor", "Three.js", "MySQL 8", "Redis 7", "Docker", "Judge0 CE"],
+    features: [
+      "Resizable split-pane Monaco Editor supporting Java, Python, C, C++, and JavaScript with auto-saved drafts, custom input runs, and hidden-test submissions",
+      "Real-time 1v1 coding duels & private multiplayer rooms with invite codes, multi-problem sets, and countdown timers via Spring WebSocket / STOMP",
+      "Rated public/private contests with live standings, GitHub-style activity heatmap, daily streaks, topic analytics, 10 achievement badges, notes & discussions",
+      "50 seeded problems with strict visible/hidden test-case isolation plus an Admin bulk JSON importer capable of ingesting up to 150 problems",
+      "Sandboxed Dockerized Judge0 CE execution (CPU/memory limits, disabled networking) paired with a zero-Docker local dev sandbox and HTTP 429 rate limiting",
+      "Zero-flash Obsidian Gold & Warm Ivory design system with persisted navigation layouts, responsive mobile drawer, and Three.js / WebGL2 particle visuals"
+    ],
+    architectureDetails: "Frontend: React 19, TypeScript, Vite, Tailwind CSS, Monaco Editor, Three.js (WebGL2), TanStack Query, STOMP/WebSocket. Backend: Java 21, Spring Boot 3.4, Spring Security (JWT + RBAC), Spring Data JPA, WebSocket/STOMP, OpenAPI/Swagger. Data & Infra: MySQL 8, Redis 7, H2 (zero-Docker dev mode), Judge0 CE, Docker Compose.",
+    myContribution: "Engineered the end-to-end Java 21 / Spring Boot 3.4 backend and React 19 / TypeScript workspace, architected STOMP WebSocket 1v1 duels and live leaderboards with JWT/RBAC, integrated Dockerized Judge0 CE with per-user rate limiting and hidden test isolation, and built the Admin bulk importer, streak/achievement engine, and Three.js WebGL2 UI.",
+    githubUrl: "https://github.com/ThulasiRam09/CodeArena-Competitive-Programming-Real-Time-1v1-Coding-Arena",
+    liveUrl: ""
+  },
+  {
     id: "ai-code-reviewer",
     caseFileNumber: "CASE FILE #004",
     title: "AI Code Reviewer Bot (MyLifeCodeReviewerBot)",
@@ -377,13 +406,14 @@ export const galleryItems: GalleryItem[] = [
     featured: true
   },
   {
-    id: "beach-2",
-    title: "Ocean Horizons",
-    category: "beach",
-    categoryLabel: "Marina Beach, Chennai",
-    location: "Marina Beach, Chennai",
-    caption: "Watching the endless horizon; a reminder of the vast possibilities in technology and life.",
-    imageUrl: "/images/gallery/beach_marina_ocean_view.jpg"
+    id: "life-royal-enfield",
+    title: "Royal Enfield & Open Roads",
+    category: "myself",
+    categoryLabel: "Myself & Life",
+    location: "Tirupati, India",
+    caption: "Unwinding outdoors alongside the orange Royal Enfield between intense backend architecture and competitive programming builds.",
+    imageUrl: "/images/gallery/royal_enfield_ride.jpg",
+    featured: true
   },
   {
     id: "beach-3",

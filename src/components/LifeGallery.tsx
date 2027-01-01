@@ -146,6 +146,7 @@ export const LifeGallery: React.FC = () => {
           <AnimatePresence>
             {filteredItems.map((item, idx) => {
               const isHorizontal = item.id === 'life-3' || item.imageUrl.includes('curb') || item.imageUrl.includes('sunset_lake');
+              const isFourByThree = item.imageUrl.includes('royal_enfield');
               return (
               <motion.div
                 key={item.id}
@@ -156,12 +157,12 @@ export const LifeGallery: React.FC = () => {
                 transition={{ duration: 0.35, delay: idx * 0.04 }}
                 onClick={() => openLightbox(item)}
                 className={`group relative rounded-2xl overflow-hidden bg-gotham-surface border border-gotham-border hover:border-batman-gold/60 transition-all cursor-pointer shadow-lg hover:shadow-batman ${
-                  isHorizontal ? 'sm:col-span-2' : ''
+                  isHorizontal || isFourByThree ? 'sm:col-span-2' : ''
                 }`}
               >
                 {/* Image Container */}
                 <div className={`relative overflow-hidden bg-gotham-card ${
-                  isHorizontal ? 'aspect-[16/9]' : 'aspect-[3/4]'
+                  isFourByThree ? 'aspect-[4/3]' : isHorizontal ? 'aspect-[16/9]' : 'aspect-[3/4]'
                 }`}>
                   <img
                     src={item.imageUrl}

@@ -99,6 +99,8 @@ export const Projects: React.FC = () => {
           {projectsData.filter(p => p.isHighlight).map((project, idx) => {
             const hasAppPreview = project.screenshotUrl?.startsWith('/images/projects/');
             const isChess = project.id === 'chess-arena';
+            const isShowcase = isChess || project.id === 'code-arena';
+            const isLiveDemoInProgress = !project.liveUrl && Boolean(project.badgeText?.toLowerCase().includes('in progress'));
 
             return (
             <motion.div
@@ -224,7 +226,7 @@ export const Projects: React.FC = () => {
 
                 {/* Key Highlights */}
                 <div className="space-y-2 mb-6">
-                  {project.features.slice(0, isChess ? 4 : 3).map((feat, fIdx) => (
+                  {project.features.slice(0, isShowcase ? 4 : 3).map((feat, fIdx) => (
                     <div key={fIdx} className={`flex items-start gap-2 text-xs ${isSpider ? 'text-[#FFFFFF]/90' : 'text-slate-300'}`}>
                       <span className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${
                         isSpider ? 'bg-[#E32636]' : isIronMan ? 'bg-[#E62429]' : isMatrix ? 'bg-[#00FF66]' : 'bg-[#F5C518]'
@@ -236,7 +238,7 @@ export const Projects: React.FC = () => {
 
                 {/* Tech Pills */}
                 <div className="flex flex-wrap gap-1.5 mb-6">
-                  {project.technologies.slice(0, isChess ? 9 : 5).map((tech) => (
+                  {project.technologies.slice(0, isShowcase ? 9 : 5).map((tech) => (
                     <span
                       key={tech}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-mono border ${
@@ -288,7 +290,7 @@ export const Projects: React.FC = () => {
                   <span>View Details</span>
                 </button>
 
-                {project.liveUrl && (
+                {project.liveUrl ? (
                   <a
                     href={project.liveUrl}
                     target="_blank"
@@ -308,7 +310,23 @@ export const Projects: React.FC = () => {
                     <span>LIVE DEMO</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
-                )}
+                ) : isLiveDemoInProgress ? (
+                  <span
+                    className={`flex-1 min-w-[140px] py-2.5 px-3 rounded-xl font-mono text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 border select-none ${
+                      isSpider
+                        ? 'bg-[#174A80]/20 text-[#BFC7D5] border-[#174A80]/60'
+                        : isIronMan
+                        ? 'bg-[#00D9FF]/10 text-[#00D9FF] border-[#00D9FF]/35'
+                        : isMatrix
+                        ? 'bg-[#00FF66]/10 text-[#00FF66]/90 border-[#00FF66]/30'
+                        : isLight
+                        ? 'bg-amber-50 text-amber-800 border-amber-300'
+                        : 'bg-white/5 text-[#F5C518]/90 border-[#F5C518]/30'
+                    }`}
+                  >
+                    LIVE DEMO IN PROGRESS
+                  </span>
+                ) : null}
 
                 {project.githubUrl && (
                   <a

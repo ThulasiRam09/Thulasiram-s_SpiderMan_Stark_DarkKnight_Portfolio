@@ -177,6 +177,7 @@ Type any of these codes anywhere outside a form input to trigger a cinematic mod
 | **#002** | 🏦 **Thulasi Savings & Trust Bank Application** | `Core Java` `JDBC` `MySQL` `ACID Transactions` `OOP` |
 | **#003** | 🏏 **HandCricket Arena — Full Stack Web App Game** | `JavaScript` `React.js` `HTML5` `CSS3` `Real-Time Engine` |
 | **#008** | ♟️ **Chess Arena — Online Multiplayer Chess Platform** *(Live on Render)* | `Stockfish 16 NNUE AI` `Socket.IO` `JWT` `Glassmorphism UI` |
+| **#009** | ⚔️ **CodeArena — Competitive Programming & Real-Time 1v1 Coding Arena** *(Live Demo In Progress)* | `Java 21` `Spring Boot 3.4` `React 19` `Monaco IDE` `STOMP/WebSocket` `Judge0 CE` |
 | **AI** | 🤖 **TalentCheck Dashboard** | Agentic AI resume matching platform |
 | **ML** | 📊 **Human Development Index (HDI) Predictor** | Machine Learning regression web app |
 

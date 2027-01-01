@@ -232,11 +232,23 @@ export const JarvisAssistant: React.FC = () => {
       };
     }
 
+    if (q.includes('codearena') || q.includes('code arena')) {
+      const codeArenaProject = projectsData.find(p => p.id === 'code-arena');
+      return {
+        reply: assistantMode === 'jarvis'
+          ? "CodeArena is Thulasiram's full-stack competitive programming and real-time 1v1 coding duel platform built with React 19, TypeScript, Monaco Editor, Three.js/WebGL2, Java 21, Spring Boot 3.4, WebSockets (STOMP), JWT/RBAC, MySQL 8, Redis 7, and Dockerized Judge0 CE. It includes rated contests, 50 seeded problems with strict visible/hidden test isolation, an Admin bulk JSON importer, and streak/achievement analytics. Live demo is currently in progress."
+          : "CodeArena is awesome! It's a LeetCode/Codeforces-style platform with a Monaco IDE, real-time 1v1 WebSocket duels, rated contests, and sandboxed Judge0 CE execution! Live demo is in progress.",
+        actions: [
+          { label: "View CodeArena GitHub", actionType: "github", url: codeArenaProject?.githubUrl }
+        ]
+      };
+    }
+
     if (q.includes('project') || q.includes('work') || q.includes('portfolio') || q.includes('case file')) {
       return {
         reply: assistantMode === 'jarvis'
-          ? "Thulasiram has engineered several notable platforms: 1. Smart Procurement & Vendor Management System (Spring Boot & MySQL), 2. Thulasi Savings & Trust Bank Application (Core Java & JDBC), 3. HandCricket Arena Game (Live on Vercel), 4. Chess Arena Online Multiplayer Platform (React, TypeScript, Socket.IO, Stockfish 16 — Live on Render), 5. TalentCheck Dashboard (Agentic AI), 6. HDI Predictor (ML), and 7. AI Code Reviewer Bot."
-          : "He has built awesome projects! From Spring Boot procurement platforms and Core Java banking systems to Chess Arena (with Stockfish 16 & Socket.IO), HandCricket Arena, and live AI dashboards!",
+          ? "Thulasiram has engineered several notable platforms: 1. CodeArena — Competitive Programming & Real-Time 1v1 Coding Arena (Java 21, Spring Boot 3.4, React 19, Monaco IDE, Judge0 CE — live demo in progress), 2. Smart Procurement & Vendor Management System (Spring Boot & MySQL), 3. Thulasi Savings & Trust Bank Application (Core Java & JDBC), 4. HandCricket Arena Game (Live on Vercel), 5. Chess Arena Online Multiplayer Platform (React, TypeScript, Socket.IO, Stockfish 16 — Live on Render), 6. TalentCheck Dashboard (Agentic AI), 7. HDI Predictor (ML), and 8. AI Code Reviewer Bot."
+          : "He has built awesome projects! From CodeArena (real-time 1v1 coding duels with Monaco IDE & Judge0 CE) and Spring Boot procurement platforms to Chess Arena, HandCricket Arena, and live AI dashboards!",
         actions: [
           { label: "Explore Case Files", actionType: "project", url: "#projects" },
           { label: "Visit GitHub", actionType: "github" }
