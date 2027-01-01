@@ -437,15 +437,6 @@ export const galleryItems: GalleryItem[] = [
     featured: true
   },
   {
-    id: "trip-3",
-    title: "Sunset Silhouette at the Lake",
-    category: "trips",
-    categoryLabel: "Tirumala & Trips",
-    location: "Rayalaseema Reservoirs",
-    caption: "Watching the sun dip behind the distant hills across the serene lake water.",
-    imageUrl: "/images/gallery/trip_sunset_lake.jpg"
-  },
-  {
     id: "trip-zoo",
     title: "Wildlife & Elephant Sanctuary",
     category: "trips",
@@ -465,6 +456,15 @@ export const galleryItems: GalleryItem[] = [
     caption: "United with college peers and closest friends celebrating milestones together beyond the code editor.",
     imageUrl: "/images/gallery/friends_college_hall.jpg",
     featured: true
+  },
+  {
+    id: "trip-3",
+    title: "Sunset Silhouette at the Lake",
+    category: "trips",
+    categoryLabel: "Tirumala & Trips",
+    location: "Rayalaseema Reservoirs",
+    caption: "Watching the sun dip behind the distant hills across the serene lake water.",
+    imageUrl: "/images/gallery/trip_sunset_lake.jpg"
   }
 ];
 
